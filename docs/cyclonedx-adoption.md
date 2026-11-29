@@ -61,9 +61,8 @@ owns resource configuration and local bindings. See the
 
 ## SBOM-first discovery
 
-When a potential AI Surface is presented to an Injectionator user, for example a
-Viewyonder consultant, the first discovery step should identify its software
-components and seek existing SBOMs for them.
+When a consultant investigates a potential AI Surface, the first discovery step
+is to identify its software components and seek existing SBOMs for them.
 
 Search our own library of SBOMs and references, known upstream publication
 locations, and each component's repository, release artifacts and website. Check
