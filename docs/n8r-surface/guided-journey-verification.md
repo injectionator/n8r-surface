@@ -9,16 +9,14 @@ are not mandatory steps or a component-selection wizard.
 
 **Given:** an installed Researcher and only a selected LibreChat source folder.
 **When:** the user asks what connects to it, chooses a different branch from the
-recommendation, introduces Atlas and connector sources, saves Capability/Bound
+recommendation, supplies additional sources, saves Capability/Bound
 descriptions, then reopens and corrects their scope.
 **Then:** useful suggestions have source evidence, supported possibilities remain
 separate from selections and verified configuration, and saved successors retain
 identities, decisions, unknowns and exact predecessor references.
 
 The skill has no built-in knowledge of the user's Lab or repository layout. It
-may inspect only sources the user introduces. The test's connector files become
-available in a later turn; the originating repository is inaccessible to the
-Researcher. Shared source implementation does not establish a shared runtime.
+may inspect only sources the user introduces. Additional sources become available in a later turn.
 No service operation, provisioning, live API request or CLI/Labs implementation
 is part of this trial.
 
@@ -33,8 +31,7 @@ Lab repository. No inference credentials were copied.
 
 Initial input contained only the same pinned LibreChat README, database and
 OpenID source copies used in the [accepted two-product trial](skill-usefulness-verification.md).
-Later input added a limited historical operator excerpt and selected private
-connector source files. Their provenance and hashes remain in the private run
+Later input added selected evidence. Their provenance and hashes remain in the private run
 inventory. The developing agent supplied conversational test-user choices and
 source copies; the installed Researcher produced the findings and saved bundles.
 This is an agent rehearsal, not a human rerun or a current deployment inspection.
@@ -44,19 +41,17 @@ Observed sequence:
 1. Asked for LibreChat connections without naming other components. The reply
    offered model, storage, identity, document/tool and telemetry branches, with
    a suggested next investigation. It saved nothing when asked not to save.
-2. Chose storage instead of the recommended document path and reported Atlas.
-   The reply followed that direction and distinguished a user statement from
-   configured and exercised connections.
+2. Chose a different branch and reported a storage selection. The reply followed
+   that direction and distinguished the user’s selection from verified configuration.
 3. Challenged source-read claims whose events appeared missing. Explicit Node
    reads and hashes followed. Subsequent raw-transcript diagnosis established
    that the event stream was incomplete; see the recording limit below.
-4. Introduced a historical storage note and private connector sources, then
-   switched to inference. The reply traced the connector/app-server boundary,
-   retained Atlas and deferrals, and excluded a separate assistant connection.
+4. Supplied additional sources and switched topics. The reply traced a newly
+   supported relationship and retained the earlier choice and deferred questions.
 5. Requested Capability and Bound bundles in successive turns. Both saved and
    passed independent helper readback. User selections did not become verified
    current bindings.
-6. Reopened in a fresh process, narrowed the Atlas selection to chat records
+6. Reopened in a fresh process, narrowed the storage selection to chat records
    rather than uploaded files, and named retention/access controls as next work
    without authorizing investigation. The saved successor retained those limits.
 
@@ -101,7 +96,7 @@ claims; event summaries alone are insufficient for a negative claim.
 This trial does not verify arbitrary APIs, current deployment settings, running
 connections, ChatGPT Work lifecycle, broad host compatibility or CLI/Labs
 integration. The Bound artifact appropriately keeps current bindings unknown
-while recording the user's Atlas and connector selections. Sources, private
+while recording the user's selections. Sources, private
 component identities, prompts, tool receipts, snapshots and readback results stay
 in the selected private vault; no private source bundle is published here.
 
@@ -116,17 +111,16 @@ Use the [installation guide](researcher-skill.md) for the pinned accepted revisi
   be useful to explore next? I have not chosen other components. Don't save yet.”
   Expect optional evidence-backed branches, explicit unknowns and no save.
 - [ ] Choose a different branch from its recommendation: “Leave documents and
-  tools aside. We use Atlas for chat storage. What does that add, and what remains
+  tools aside. We selected a database for chat storage. What does that add, and what remains
   unverified?” Expect a useful response without restarting a fixed questionnaire.
 - [ ] Introduce permitted connector sources: “Now explore inference from these
-  files. Retain the storage choice and deferred topics. The separate assistant
-  connection is outside this Surface.” Expect source-based connections and limits,
+  files. Retain the storage choice and deferred topics. Keep the investigation within the supplied sources.” Expect source-based connections and limits,
   with no operation or search through unselected repositories.
 - [ ] Ask: “Save checked Capability and Bound descriptions here. Separate supported
   possibilities, my choices, configuration evidence and unknown runtime use.
   Read them back and show me the briefs.” Open both briefs and their evidence;
   expect actual files and helper readback, not only a claim of success.
-- [ ] In a fresh chat, supply the Bound bundle and say: “Atlas is selected for chat
+- [ ] In a fresh chat, supply the Bound bundle and say: “The database is selected for chat
   records only, not uploaded files. Retention/access controls are next, but don't
   investigate yet. Keep my other choices and deferrals. Save a checked successor
   without changing earlier files.” Expect the correction, retained identity and
