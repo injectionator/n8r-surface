@@ -130,6 +130,9 @@ the question unanswered, keep the last supported edge visible and let the user
 choose another branch. A user role or workflow enters the map when a source
 identifies it.
 
+For a case drawn from our own research, the [LibreChat reference architecture](librechat-reference-architecture.md)
+follows the UC01 endpoint selection and saved-memory question through these steps.
+
 ## Worked iteration with LibreChat-side visibility
 
 This example starts **after intake**. Suppose the user supplies three premises
