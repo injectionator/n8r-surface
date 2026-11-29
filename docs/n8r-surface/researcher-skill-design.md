@@ -1,10 +1,19 @@
 # Researcher skill design for design-time investigation
 
 **Proposal.** The user gives the n8r-surface Researcher one entry point: a
-LibreChat repository. At intake, the researcher knows where to look. The actors,
-workflows and external neighbours of LibreChat are all unknown. The first map
-can show LibreChat as the subject under investigation and the repository as its
-source. It has no evidenced external edges yet.
+LibreChat repository at revision R. Intake distinguishes two Surface entities
+and a source record. The example identifiers below illustrate their roles.
+
+| Record | Intake meaning |
+| --- | --- |
+| `entity:librechat-product-R` | The product at the inspected revision. Cite implementation, defaults or samples with their individual limits. |
+| `entity:installation-A` | A placeholder for the installation the user wants to investigate. Its existence, deployed revision, actors, agents, workflows and external neighbours await installation-specific evidence. |
+| `source:librechat-repo-R` | A provenance record with repository identity, revision and inspected locations. Claims cite this ID. |
+
+Keep source IDs and Surface entity IDs in separate namespaces. Topology edge
+endpoints must resolve to Surface entities. The repository appears in evidence
+citations. At intake the installation has no asserted edges. Link it to a
+product revision only when deployment evidence identifies the applicable build.
 
 The user and researcher explore the graph together. They can go wide to follow
 a connection beyond LibreChat, or deep to understand a configuration item inside
@@ -61,6 +70,36 @@ the revision on which an earlier answer depended.
 An open question belongs alongside the claims it concerns. Record which artifact
 could settle it. A missing source leaves the answer unknown. An explicit
 exclusion or a complete effective list can establish absence within its scope.
+
+### Claim status and configuration resolution
+
+Record a status on each claim about capability, selection or use:
+**exists in product → configured → effective → observed**. Each step answers
+a different question about a named subject. Append a linked claim when a new
+level is supported, preserving the earlier subject, revision and scope.
+
+| Status | What evidence establishes | Tool example |
+| --- | --- | --- |
+| Exists in product | A capability or default in the identified product revision. A sample illustrates a possible configuration. | Product code supports assigning tools to an agent. |
+| Configured | An installation-specific declaration for the named installation, agent or actor. | An agent definition exported from A declares a tool assignment. |
+| Effective | A scoped resolved readback, or a reproducible derivation from applicable settings and rules. | Tool T is available for this agent's model to request under the resolved configuration. |
+| Observed | A dated observation of the particular event or state claimed. | A turn record identifies a request for T. Successful execution would require its own evidence. |
+
+Evidence basis and status answer different questions. Reading a file is an
+observation by the researcher; the setting in that file supports a configured
+claim. Unknown and absent apply at a specified level and scope. Observing one
+tool request leaves availability to other agents and at other revisions open.
+
+For a derived effective claim, cite the versioned resolution rule and link the
+input claim IDs for each applicable layer, including how omitted overrides or
+inherited defaults were established. Record the winning value and the scope in
+which it applies. Suppose a particular resolver gives an environment setting
+priority over a file setting and the file priority over a product default. If
+the process environment is unknown, the file value remains configured. If a
+scoped readback establishes the environment override, the derivation can explain
+why that value wins. This precedence order is illustrative. For an agent tool,
+also resolve the identifier to its client registration and account for applicable
+permission or filtering rules. An incomplete derivation leaves availability open.
 
 ## From shared definitions to a reader's answer
 
@@ -186,14 +225,15 @@ follows the UC01 endpoint selection and saved-memory question through these step
 ## Worked iteration with LibreChat-side visibility
 
 This example starts **after intake**. Suppose the user supplies three premises
-during exploration. They illustrate a later research question. Finding them in
-a real LibreChat repository would require independent evidence.
+during exploration. They illustrate a later research question. Verifying them would require
+evidence tied to installation A, such as a deployment configuration or an
+export of persisted agent definitions. Their storage location is open.
 
 **Question.** Does installation A make a tool from the client labelled “HR”
 available to its HR Assistant? If so, which one?
 
 **Before.** Each row has the same source (the illustrative scenario), evidence
-basis (premise) and configuration revision (unknown). The endpoint and client
+basis (premise), claimed level (configured) and configuration revision (unknown). The endpoint and client
 labels leave their underlying identities unresolved. The relationship phrases below
 illustrate intended meanings for review. A saved assertion would use the
 corresponding predicate from its pinned ontology.
@@ -206,14 +246,14 @@ corresponding predicate from its pinned ontology.
 
 **Evidence and scope.** The [two LibreChat fixtures](../../examples/README.md)
 describe a synthetic authentication path. Neither supplies the agent's effective
-tool list or the client registration for this scenario. A decisive source would
-show a tool assigned to this agent and map its identifier to the HR registration
-in the same configuration revision. For inherited availability, inspect both
-the rule and the setting that makes it applicable.
+tool list or the client registration for this scenario. A configured assignment alone leaves effective availability open.
+Look for the agent's resolved tool list or derive it under the applicable
+resolution rules, then trace the tool identifier to the HR registration in the
+same installation and revision.
 
 **After.** A, B and C stand as premises. The assignment question stays open,
 with the missing evidence identified. If a later source assigns the client to
-the agent, add that narrower relationship. If it identifies an available tool T
+the agent, add that narrower relationship. If the effective list or derivation identifies T
 and its registration, add T and the two claims “HR Assistant has available tool
 T” and “T is available through HR client.” That would support a design-time
 interaction in which the model can request T during a turn of this agent.
@@ -231,8 +271,9 @@ settle it.
 ## Review criterion
 
 First give a reader only the repository entry point. Ask what they can draw.
-Expect LibreChat, its source and open questions about its neighbours, actors
-and workflows. Ask for a depth question, a width question and the resource
+Expect product revision R, an unevidenced installation placeholder and a
+separate repository citation. A topology query should return zero installation
+edges and zero source IDs as endpoints. Ask for a depth question, a width question and the resource
 that would answer each. Then give the reader the three premises and the authentication fixtures. Ask them to
 identify who owns the client, whether the assistant has an HR tool, and what
 would settle the question. They should be able to trace each answer in the

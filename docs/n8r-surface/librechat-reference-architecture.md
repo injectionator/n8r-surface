@@ -54,12 +54,14 @@ for that actor and revision. [Saved-memory trace and final readback][journal]
 
 ## How to use this reference in design review
 
-Start with only the LibreChat repository. Ask which paths its source supports.
+Start with only the LibreChat repository. Attribute supported paths to the
+inspected product revision and keep the target installation unevidenced.
 Then introduce the documented mounted configuration and ask which external
-connection can now be marked selected. Finally introduce the UI preference and
+connection can now be marked configured for this installation. Finally introduce the UI preference and
 ask whether it settles the memory question. A useful researcher view identifies
-the selected connector, the two outstanding memory gates and the distinct
-evidence needed to establish a particular transfer.
+the configured connector and both outstanding gates for effective memory
+inclusion. Observing the preference establishes what the UI displayed. An
+observed transfer would need evidence from a particular turn.
 
 The HR Assistant and HR MCP client in the skill design belong to a separate
 illustrative exercise. UC01 supplies no premise for adding them to this map.
