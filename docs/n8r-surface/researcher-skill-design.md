@@ -297,9 +297,14 @@ their evidence. Any derived index must be recoverable from the saved claims
 and pinned definitions. Saving preserves everything needed to reopen the
 investigation. Research and save operations produce no external artifacts.
 
-Generate an external artifact only when the user requests it. For example, a
-reader may ask for a human-readable brief or topology map, an ontology extract
-in JSON, or a CycloneDX SBOM. An ontology extract includes the relevant concepts
+One user keeps the investigation in their private research folder. On reopen,
+show that user the current map, when they last explored it and any open questions.
+
+Generate an external artifact only when the user requests it. They can ask for
+a human-readable brief or topology map, an ontology extract, the schema used
+by the snapshot, or a CycloneDX SBOM. The artifact is theirs to review and
+share if they choose. Sharing a file gives its recipient access only to what
+the user included in it. An ontology extract includes the relevant concepts
 and relationships, with examples from the selected Surface where evidence is
 available. Render the requested content in the requested supported format from
 the selected saved snapshot. Stamp the output with its snapshot hash and link
@@ -314,9 +319,7 @@ The CycloneDX projection serves inventory and dependency consumers. Map
 identified components, services and supported dependency representations under
 a versioned export mapping. For example, a selected dependency can appear in
 the BOM while a question about whether an agent may request a tool stays in the
-journal. Document the export scope and omissions alongside the BOM. Consumers
-that need scope, evidence history, negative findings or conditional workflows
-can follow the snapshot hash to the canonical record.
+journal. Document the export scope and omissions alongside the BOM. The user can use the snapshot hash to find the source discovery in their private journal.
 
 The [0.1.17 Surface profile](skill-cyclonedx.md) used a CycloneDX BOM as their authority. A future import of a historical BOM
 would retain its digest and provenance and document mapping losses. Implementing the

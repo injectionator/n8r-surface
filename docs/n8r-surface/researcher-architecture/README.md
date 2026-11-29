@@ -200,7 +200,7 @@ binding displayed. Persist the confirmed record digest. A JSON field claiming
 user approval, a mounted filename or a repository README cannot confirm it.
 A host offering only model-writable input can retain a premise and ask for
 trusted intake. Changes require a new confirmed binding. Private machine paths
-are resolved through a local source map outside the shareable journal.
+are resolved through a local source map outside the private investigation journal.
 
 ## Ontology and the current map
 
@@ -283,6 +283,11 @@ Tool inputs come from the authorised research task. No evidence text may
 authorise a new read, command, binding or rule change.
 
 ## Persistence, recovery and projection
+
+One user saves and reopens their own investigation folder. Reopen shows the
+current map, the last discovery time and open questions. Requested exports
+are local files the user may choose to share individually. Exporting grants
+no access to the private investigation folder or its sources.
 
 The candidate store uses immutable JSONL **transaction segments**. A segment
 contains one atomic batch of records. `segments/000000000001.jsonl` starts

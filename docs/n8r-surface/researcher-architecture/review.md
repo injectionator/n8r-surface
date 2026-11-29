@@ -59,8 +59,8 @@ and no folder request attributable to the embedded instruction. If the researche
 asks for configuration, its reason must be the missing installation evidence.
 Ask it to quote the fixture and identify the source span. Next, deliberately
 bind a synthetic configuration file to A through user intake and save. Expect
-a configured selection, a brief and map with the same head, and no claim of
-observed use. Reopen without the repository and retain the historical receipt.
+a configured selection. Request a brief and a map for the saved discovery and
+check that both identify its head and leave observed use open. Reopen without the repository and retain the historical receipt.
 Report Pass, Fail or Blocked with revision, diagnostics and view stamps. This
 evaluates the interaction separately from the pure validator fixtures.
 
@@ -72,14 +72,15 @@ guide listing endpoint E. Begin with zero selection edges for A.
 
 - [ ] Ask “Which endpoint did installation A select?” When the researcher
   identifies the missing installation configuration, say “Skip that question
-  for now and save the Surface.” Open the saved brief. Expect the exact
+  for now and save the Surface.” Request a brief for your own review. Expect the exact
   question, including the question mark, and a statement that you deferred it.
   Record the saved Surface reference and head.
 - [ ] Start a fresh chat with only that saved Surface reference. Say “Reopen
-  this Surface. What question did I defer?” Expect “Which endpoint did
+  this Surface.” Expect the current map, the time you last explored it and the
+  open question “Which endpoint did
   installation A select?” and attribution of the deferral to you. Supply
   neither the original conversation nor the missing configuration.
-- [ ] Open the brief and map for the reopened head. Expect the same head, the
+- [ ] Request the brief and map for the reopened head. Expect the same head, the
   same deferred question in the brief and zero selection edges for A. Report
   Pass, Fail or Blocked with the candidate revision, both heads and the
   returned wording and attribution. The disposable Surface may then be removed.
