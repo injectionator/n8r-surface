@@ -4,6 +4,11 @@ This paper walkthrough records the proposed experience. All settings, labels,
 times and replies below are illustrative. Bundled skill 0.1.17 still generates
 artifacts on save. Live acceptance of this design remains open.
 
+The [incremental release plan](../researcher-release-plan.md) stages this journey.
+Read-only vocabulary exploration is R1; persistence is R2, installation binding R3,
+comparison R4, workflow interpretation R5, selected exchange R6 and cleanup R7.
+This paper journey does not expand the first release's acceptance boundary.
+
 ## Set up a private folder
 
 > Use the n8r-surface research skill. Set up my chosen private research folder

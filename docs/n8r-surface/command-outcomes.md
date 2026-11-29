@@ -717,9 +717,16 @@ The [research design](researcher-skill-design.md) and its
 propose a replacement save/reopen contract. They do not change the installed
 BOM-authority skill or add public `n8r-surface` commands. The wider staging
 [paper walkthrough](researcher-architecture/paper-walkthrough.md) is a product
-journey; the first implementation slice is the narrower endpoint-selection task.
+journey. The [release plan](researcher-release-plan.md) makes read-only taxonomy
+and relationship introspection the first increment (R1/#91). Given a supported
+saved Surface, ask “What kinds of things are in this Surface? Explain the taxonomy
+and how these components relate, using examples from this file.” Expect vocabulary
+revision, definitions, subtype/direction explanations and a distinction between
+recorded, suggested and unknown classifications. Preserve the input bytes/revision;
+write only requested reports. No journal or trusted intake is required for R1.
+The endpoint-selection fixture spans later increments R2–R4.
 
-Given a saved private claim-store investigation, ask “Reopen this Surface.”
+From R2, given a saved private claim-store investigation, ask “Reopen this Surface.”
 Expect the same head, current map, last discovery time and exact deferred
 question with user attribution. Given an explicit brief/map request, expect
 snapshot-stamped outputs; saving alone produces no external view files. See the
@@ -728,7 +735,8 @@ snapshot-stamped outputs; saving alone produces no external view files. See the
 
 Given managed storage at a configured file-count, byte-size or age threshold,
 open the workspace or ask “How much space is this research using?” Expect
-qualified measured totals and an offer to review cleanup. Ask for a preview,
+qualified measured totals and configurable warnings from R2. R7 adds the offer
+to review cleanup. Ask for a preview,
 then decline: expect no deletion. Confirm one exact plan through trusted host
 intake: expect only its unchanged generated views removed, accurate totals and
 unchanged journal heads, resources and evidence. A stale plan or unavailable

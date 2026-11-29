@@ -13,6 +13,20 @@
 | Proposed for the slice | Bundle exact pinned resources with each store; use explicit discovery replacements. | Reopen has its original definitions, and a later finding cannot silently erase an unrelated edge. See the populated filesystem. |
 | Host feasibility gate | Authenticate binding and deletion confirmation outside model-written requests. | The installed Codex adapter is unproved. Plan and verify this boundary before accepting installation assertions or applying cleanup. |
 
+## Delivery decision, 29 November 2026
+
+The user authorised the [incremental release plan](../researcher-release-plan.md)
+and its tracking issues, with implementation explicitly unstarted. This replaces
+the earlier combined first-slice packaging: R1 read-only vocabulary introspection;
+R2 durable product research/premises and usage warnings; R3 installation evidence;
+R4 replacements/comparison; R5 bounded interpretation; R6 selected exchange;
+R7 exact-plan confirmed cleanup. The agreed canonical-store direction is unchanged.
+Earlier rows marked “Proposed for the slice” describe the bounded destination
+contract across those increments, not requirements to complete before R1 ships.
+Trusted intake remains a gate for installation assertions and deletion, not for
+read-only vocabulary use or attributed premises. Mechanisms and defaults still
+require the relevant increment's design and acceptance.
+
 ## Existing work and mapping boundary
 
 - Nanopublications distinguish assertion, assertion provenance and publication

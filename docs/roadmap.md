@@ -18,6 +18,17 @@ This list is a research and design sequence, not a release commitment.
 7. Exercise recreation from a shareable example and record required artifacts,
    local bindings and remaining gaps.
 
+## Incremental Researcher releases
+
+The [release plan](n8r-surface/researcher-release-plan.md) stages the PR #100
+architecture as useful outcomes: read-only taxonomy/ontology introspection first,
+then durable explainable investigations, installation evidence, historical
+comparison, bounded workflow reasoning, selected exports and safe view cleanup.
+Each increment has a linked issue, dependencies and installed-product acceptance.
+Only planning/documentation is authorised; implementation, dates, version numbers
+and publication remain separate decisions. The model research sequence above is
+not a prerequisite to releasing each bounded skill improvement.
+
 ## Security assurance product direction
 
 The [agreed strategy](n8r-surface/security-assurance-strategy.md) connects the model

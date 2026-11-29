@@ -4,6 +4,16 @@ The first review is a reading exercise. Implementation acceptance requires an
 installed helper and a fresh researcher interaction. Neither is exercised by
 this documentation change.
 
+## Incremental acceptance boundary
+
+The [release plan](../researcher-release-plan.md) and its linked issues now govern
+per-release acceptance. R1 is read-only supplied-Surface introspection, R2 durable
+research and usage warnings, R3 installation selection, R4 historical comparison,
+R5 workflow interpretation, R6 exchange and R7 confirmed cleanup. The tasks below
+remain proposed cross-increment acceptance cases. They are not one R1 gate.
+The earlier documentation rehearsal is historical evidence of fixture consistency,
+not installed-product acceptance of any increment.
+
 ## Read the agreed Codex workflow
 
 - [ ] Open the [paper walkthrough](paper-walkthrough.md). Follow the prompts
@@ -176,12 +186,12 @@ provide document/fixture integrity evidence, not installed helper acceptance.
 | Check | Finding and disposition |
 | --- | --- |
 | Saved state and definitions | The populated example pins exact resources and shows journal → graph → requested views. Taxonomy remains inside the ontology. No second canonical graph or BOM is introduced. |
-| Later discoveries and corrections | Explicit discovery publication and replacement fields now define how E2 replaces E1 while preserving an unexamined premise. Correction uses a distinct reason. General removals and migration stay outside slice one. |
+| Later discoveries and corrections | Explicit discovery publication and replacement fields now define how E2 replaces E1 while preserving an unexamined premise. Correction uses a distinct reason. General removals and migration stay deferred; replacement/comparison ships in R4. |
 | Save versus output generation | Saving commits research only. Rendering takes an explicit requested-view list. View manifests support detection of user edits and safe cleanup preview. |
 | Growth and cleanup | Count/bytes/age warnings, snooze and exact confirmed plans are specified. No quota-driven journal pruning. Default values and helper operations remain proposals for sign-off. |
-| Trusted host intake | Receipt authenticity for binding and deletion remains unproved. The first implementation planning task must identify/test a host adapter. Without it, retain premises and usage reports; block installation assertions and deletion. |
+| Trusted host intake | Receipt authenticity for binding and deletion remains unproved. R3 must identify/test an applicability adapter; R7 must authenticate exact cleanup approval. R1/R2 do not depend on installation intake. Without it, retain premises and usage reports; block installation assertions and deletion. |
 | Reopen and citation checks | Missing source access affects only a fresh citation report. Missing or altered pinned definitions blocks validation. Earlier stored receipts and journal heads remain unchanged. |
-| First slice versus wider journey | The populated endpoint-selection fixture is the bounded slice. The LibreChat/hr-app paper journey illustrates a wider goal; its derived service-attribution rules and full agent workflow are not implied additions to slice one. |
+| First slice versus wider journey | R1 is read-only vocabulary introspection. The endpoint-selection fixture spans R2–R4; the wider LibreChat/hr-app workflow belongs to R5 and does not expand R1. |
 | Decision and acceptance status | Canonical store, durable deferrals, runnable JavaScript and retained discoveries are agreed. Housekeeping is an authorised requirement; encoding/defaults/intake mechanism remain design proposals or gates. Runtime, secure-host feasibility and live human acceptance remain future work. |
 
 The design can inform planning after the maintainer reviews these proposals.

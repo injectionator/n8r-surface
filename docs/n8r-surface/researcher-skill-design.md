@@ -30,6 +30,16 @@ to share. The [populated filesystem](researcher-architecture/filesystem.md) show
 what is saved; [housekeeping](researcher-architecture/housekeeping.md) covers
 file-count, size and age warnings with user-confirmed cleanup of generated views.
 
+## Incremental delivery
+
+The [release plan](researcher-release-plan.md) supersedes the earlier combined
+first-slice boundary. R1 is read-only vocabulary introspection on supported saved
+Surfaces. R2 introduces durable explainable research and usage warnings; R3 adds
+trusted installation evidence; R4 adds replacement/comparison; R5 adds bounded
+workflow interpretation; R6 adds selected exchange; R7 adds confirmed cleanup.
+The architecture and worked examples describe the destination across increments.
+They are not prerequisites for R1. Implementation remains unstarted.
+
 ## Historical starting point
 
 [Researcher 0.1.17 at a fixed revision](https://github.com/injectionator/n8r-surface/blob/b0f982287d1f316aa9ec13c630a6912a205624c5/plugins/n8r-surface/skills/research/SKILL.md)
@@ -238,7 +248,7 @@ retain the research question. An acceptable diagnostic would read:
 > Claim C cites a product option for E. To assert that A selected E, cite the
 > applicable configuration for A. The product option can be recorded now.
 
-### Further rules for the first validator
+### Further rules for the staged validator
 
 | Rule | Accept when | Example failure to report |
 | --- | --- | --- |
@@ -279,7 +289,7 @@ a particular revision gives the knowledge graph for that revision. Explicit
 discovery records group findings; replacements name the earlier and new claims
 and distinguish configuration changes from corrections. Unexamined findings
 remain visible. The [worked records](researcher-architecture/filesystem.md#discovery-and-replacement)
-define this reduction for the first slice. A claim
+define this reduction for R4. A claim
 about a conditional interaction carries the conditions and the supporting claim
 references. A scoped finding of absence needs evidence. An unanswered question
 can point to the missing evidence without adding a negative edge.
@@ -307,8 +317,9 @@ their evidence. Any derived index must be recoverable from the saved claims
 and pinned definitions. Saving preserves everything needed to reopen the
 investigation. Research and save operations produce no external artifacts.
 
-The skill measures managed storage on open and after saves or requested views.
-Configurable file-count, logical-byte and age thresholds trigger a cleanup offer.
+From R2, the skill measures managed storage on open and after saves or requested views.
+Configurable file-count, logical-byte and age thresholds trigger a warning.
+R7 adds the cleanup offer and deletion flow described below.
 Show the exact reclaimable files and protected totals before asking for deletion
 approval. Routine cleanup can remove confirmed generated views; saved history,
 pinned definitions and evidence remain protected. Age alone never authorises

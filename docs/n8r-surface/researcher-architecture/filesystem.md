@@ -1,6 +1,8 @@
 # Saved investigation filesystem
 
-**Status:** proposed storage example for the first slice. The populated
+**Status:** proposed storage example spanning R2–R4, with cleanup metadata for R7.
+See the [release boundaries](../researcher-release-plan.md); none of this store is
+required by read-only R1. The populated
 [synthetic fixture](../../../examples/researcher-claim-store/README.md) is authored
 example data, not output from an implemented helper or a real investigation.
 Its hashes and references are checked independently. Field layouts below complete
@@ -65,7 +67,7 @@ with the same revision string does not supply an executable validator.
 On `init`, copy exact approved resources into the new store and record their
 relative paths, typed revisions and SHA-256 byte digests in the header. Reject
 mismatching bytes on reopen. Never silently substitute newer definitions. The
-first slice keeps pins fixed for the lifetime of a store; changing definitions
+bounded store contract keeps pins fixed for the lifetime of a store; changing definitions
 requires a later, explicitly specified migration. Offline validation requires
 both the pinned resources and the matching helper rule implementation.
 
@@ -86,7 +88,7 @@ These are proposed layouts for the non-claim records; claim values use the
 | `question` | Exact user-approved `text` and typed `scope`. |
 | `deferral` | Earlier `question` digest and `by:"user"`. |
 
-The first slice's binding intake supports immutable local captures and Git
+The bounded store contract's binding intake supports immutable local captures and Git
 sources. A Git binding substitutes `commit` for `capture`; it still retains
 its safe path restriction. Capture digests identify whole files; span digests
 identify only the cited lines. Raw source bytes are outside the journal.
@@ -102,7 +104,7 @@ revision. Saving a question, rendering, verifying or cleaning does not advance
 last discovery time.
 
 A replacement must reference a currently active prior claim and a new claim in
-this discovery. For this slice, both must be relationships with identical
+this discovery. For this bounded contract, both must be relationships with identical
 subject, predicate, scope and level; the new object or applicability can differ.
 Reject missing, already replaced, duplicate or incompatible targets. Use
 `configuration-change` for new configuration evidence and `correction` for a
@@ -112,7 +114,7 @@ predicate being functional. Conflicting active findings remain visible with a
 diagnostic until explicitly resolved. A new member in a nonfunctional
 relationship adds an edge; it does not erase other members. General removal
 and changing non-relationship findings need a later contract and are unsupported
-in this slice.
+in this bounded contract.
 
 Replay through the requested head, adding discovery claims and applying only
 its explicit replacements. Unexamined claims keep their earlier evidence and

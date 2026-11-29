@@ -1,28 +1,39 @@
 # Researcher helper architecture
 
-**Status:** proposed low-level design for the first vertical slice. The agreed
+**Status:** proposed low-level destination delivered across release increments. The agreed
 architectural decision is that the append-only claim store is canonical and
 CycloneDX is an export. JSONL is the candidate encoding exercised by this
 design. The [research method](../researcher-skill-design.md) explains the user
 experience. The [decision log](decisions.md) distinguishes agreed choices from
 proposals. The [review plan](review.md) defines acceptance. The [populated filesystem](filesystem.md)
 and [storage housekeeping](housekeeping.md) complete the saved-state examples. MUST denotes a requirement
-for a conforming implementation of this proposed slice. This specification
+for an implementation of the corresponding proposed contract once its increment
+is supported. The [release plan](../researcher-release-plan.md) governs when each
+capability is required. This specification
 governs its wire and storage contracts where the overview is less specific.
 
-## Slice and boundary
+## Release boundaries
 
-Given one product repository, ask whether installation A selected endpoint E.
-The researcher should be able to retain a premise, report the missing
-installation evidence, request a source, and revise the brief when the user
-binds appropriate configuration. The first implementation MUST support a local
-journal, ontology lookup, relationship claims, provenance/type/scope rules,
-citation verification and two generated views. A slice reader MUST report an
-unsupported kind or version before generating an incomplete authoritative view.
-Usage warnings and confirmed cleanup of generated views belong to the slice;
-see the [housekeeping contract](housekeeping.md). CycloneDX export, signing,
-ontology migration/extensions and general claim removal are later increments.
-Existing BOM readers and historical saves follow their own versioned contracts.
+The first release increment, R1, reads a supported saved Surface and explains
+its taxonomy and relationships using a bounded versioned vocabulary. It preserves
+input bytes and creates only requested reports. It requires no new claim journal,
+installation intake or cleanup implementation. Issue #91 owns its acceptance.
+
+The contracts below span later increments: R2 adds the minimum canonical journal,
+product findings/premises, provenance/type/scope validation, pins, save/reopen,
+durable questions, requested brief/map and usage warnings. R3 adds trusted
+installation bindings, selection rules and their citation verification; R4 adds
+explicit replacements and historical comparison; R5 adds bounded effective-tool
+reasoning; R6 adds selected exports; R7 adds cleanup preview and confirmed deletion.
+R2 product-source findings include the immutable citation/provenance subset they
+need; this does not grant installation authority. A reader MUST reject unsupported
+kinds or versions before generating an incomplete authoritative view.
+
+The endpoint-selection transaction and populated filesystem are cross-increment
+examples, not the R1 acceptance task. The wider LibreChat journey is also a later
+experience. Existing BOM readers and historical saves keep their own contracts.
+Signing, ontology migration/extensions and general claim removal remain deferred.
+Implementation is not authorised by this documentation update.
 
 ## Components and wire interface
 
@@ -47,7 +58,20 @@ installation, source execution or network fetch is part of validation.
 | `store.ts` | Mint identifiers, stamp captures, compare expected head, append and recover. |
 | `views.ts` | Render the brief and map from one validated snapshot. |
 
-Call shape: `node scripts/main.mjs OP --store DIRECTORY`. Proposed operations:
+Call shape: `node scripts/main.mjs OP --store DIRECTORY`. These are proposed
+helper interfaces, not new public commands. R1 uses the existing read/report path
+and bounded vocabulary lookup; it does not need this store-oriented interface.
+For the later store: `init`, `terms`, `append`, `validate`, basic `verify` and
+`render` belong to R2; `bind` and installation verification extend them in R3;
+R4 extends reduction/rendering with explicit replacements and comparison.
+`usage` belongs to R2; `cleanup-plan` and `cleanup-apply` belong to R7.
+R2 planning must define product-only source registration and citation receipts
+without installation applicability authority. The R3 `bind` example below cannot
+stand in for that contract with model-written approval; unsupported source
+assertions remain premises/questions until their provenance path is supported.
+Do not implement the full table as a prerequisite for the first release.
+
+Proposed operations:
 
 | OP | Request | Success result |
 | --- | --- | --- |
@@ -138,7 +162,7 @@ example also defines the explicit replacement record fields used by reduction.
 
 ### Saving a deferred question
 
-Slice one accepts two journal record types in addition to claims. A
+R2 accepts two journal record types in addition to claims. A
 `question` value contains `text` (the exact question as asked, including
 punctuation) and `scope` (the typed scope defined below). A `deferral` value
 contains `question` (the earlier question record digest) and `by` with value
@@ -163,7 +187,7 @@ kinds and exact releases. A snapshot uses kind `surface` and its head digest.
 Applicability takes a product or configuration revision or explicit unknown.
 A future export must pin its export-mapping revision independently.
 
-The schema describes relationships and list completeness. Slice one accepts
+The schema describes relationships and list completeness. The initial store accepts
 entity-to-entity relationships. Shared fields distinguish findings from
 premises and record level, scope, evidence and any known applicable revision.
 Derived claims cite their inputs and rule. Helpers stamp
@@ -189,7 +213,7 @@ Scope A covers B iff every pair in A appears identically in B. They overlap
 iff no shared dimension has unequal values. Their intersection is the union of
 their pairs when they overlap. Thus installation A covers A/agent H, whereas
 A/agent H and A/agent J are disjoint. A/actor P and A/agent H intersect at
-A/actor P/agent H. Slice one uses literal immutable IDs. These comparisons describe declared
+A/actor P/agent H. The bounded store contract uses literal immutable IDs. These comparisons describe declared
 constraints; inconsistent ownership references are separately rejected.
 
 A source binding is a **user-confirmed applicability assertion** over source
@@ -198,7 +222,7 @@ permitted roles, subject, scope and applicable revision. Product documentation
 may explain an option or rule. Selection requires installation configuration
 bound for that role. The binding basis is one of product-source, product-guide, sample,
 installation-config or observation. The intake path enforces that only
-installation-config may confer a selection role in this slice. Validation
+installation-config may confer a selection role in R3. Validation
 checks subject and scope independently of the model-proposed citation role.
 The researcher may suggest narrower classifications per
 excerpt. The helper MUST intersect them with the trusted binding and reject any
@@ -224,7 +248,9 @@ model-written receipt file alone is insufficient. The host must authenticate
 receipt origin and prevent reuse for different values.
 
 This PR does not establish that the installed Codex host supplies that boundary.
-Implementation planning must identify and test the adapter first. If the chosen
+R3 planning must identify and test the applicability adapter before installation
+assertions; R7 must independently establish exact-plan deletion confirmation.
+This feasibility gate does not block R1 or premise/product research in R2. If the chosen
 host cannot provide it, retain attributed premises and read-only usage reporting;
 installation assertions and deletion stay blocked. Do not replace the requirement
 with model-reported consent. No new trusted-host capability is claimed here.
@@ -326,7 +352,7 @@ contiguous sequence in order. Each final segment name may be claimed only once.
 Generated `views/<head-hex>/brief.md` and `map.json` can be rebuilt.
 Private source mappings are held outside this tree. Keep exact pinned resource
 bytes under `resources/`, with the revisions, relative paths and byte digests in
-the genesis header. Missing or altered resources block validation. The first slice
+the genesis header. Missing or altered resources block validation. R2
 keeps those pins fixed; migration needs a later contract. Usage measurement and
 cleanup follow the [housekeeping boundary](housekeeping.md); journal segments,
 required resources and evidence are protected regardless of age or size.

@@ -29,6 +29,7 @@ the remaining map describes intended capabilities.
 - [Next work and critical path](critical-path.md)
 - [Design requirements and open choices](design.md)
 - [Proposed Researcher skill design for design-time investigation](researcher-skill-design.md)
+- [Incremental Researcher release plan and acceptance issues](researcher-release-plan.md)
 - [Tracking issue #13](https://github.com/injectionator/n8r-surface/issues/13)
 - [Map and planning issue #14](https://github.com/injectionator/n8r-surface/issues/14)
 

@@ -5,6 +5,14 @@ No installed helper, background monitor or cleanup command implements it yet.
 The objective is to make growth visible and reclaim dispensable files while
 preserving saved research and the user's control of deletion.
 
+## Delivery boundary
+
+The [release plan](../researcher-release-plan.md) puts measurement, configurable
+warnings and local reminder preferences in R2. R7 adds cleanup previews and
+exact-plan confirmed deletion after its trusted-host gate. R1 needs neither.
+The combined examples below describe that eventual behavior. Warnings before R7
+must not imply that cleanup is available; no deletion is required to ship R2.
+
 ## Notice growth during normal work
 
 Measure managed workspace storage on open, after save or render, and when the
@@ -51,7 +59,7 @@ The helper can manage its generated view files after the user chooses cleanup.
 First produce an exact plan with an identifier/digest, current Surface heads,
 relative paths, byte sizes, generation dates, reason, expected content hashes,
 and estimated logical bytes recoverable. Show protected totals separately.
-The first slice selects only complete generated view directories whose manifest
+The bounded store contract selects only complete generated view directories whose manifest
 and listed files still match. Unknown files, user edits, absent manifests and
 unresolved ownership protect the whole directory. Include a fresh manifest hash
 in the plan. Old views of historical snapshots are eligible because the retained
@@ -60,7 +68,7 @@ stop working until the view is requested again.
 
 Always protect committed journal segments, pinned ontology/schema/rulesets,
 source maps, evidence captures, user-selected exports and unknown files. Temporary
-transaction files also remain protected in this slice: age cannot prove a writer
+transaction files also remain protected in this bounded contract: age cannot prove a writer
 has abandoned them. Whole-investigation deletion, log compaction, evidence
 pruning and automatic deletion are outside routine housekeeping.
 
