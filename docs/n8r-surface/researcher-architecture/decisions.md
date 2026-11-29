@@ -2,7 +2,7 @@
 
 | Status | Decision | Reason and consequence |
 | --- | --- | --- |
-| Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires premises, revisions, conflicts and provenance that inventory consumers may omit. Historical UC01 revision 013 keeps its BOM authority. |
+| Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires premises, revisions, conflicts and provenance that inventory consumers may omit. Previously saved BOMs retain their original authority. |
 | Agreed | Save the exact question and the user's decision to defer it. | A fresh session can recover both from the saved Surface. The question remains unanswered. |
 | Proposed for the slice | Use JSONL transaction segments, an inline hash chain and one winning writer per head. | Atomic batches claim the next segment with one exclusive hard link. A new head requires only the prior head and new entries. Branch merging and distributed storage are outside this contract. |
 | Agreed | Implement in TypeScript or JavaScript and ship runnable JavaScript. Zod is optional. | The skill uses the repository’s Node.js runtime and bundling workflow. Schema checks and test fixtures apply with either validator implementation. |

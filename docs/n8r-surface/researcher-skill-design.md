@@ -326,8 +326,7 @@ journal. Document the export scope and omissions alongside the BOM. Consumers
 that need scope, evidence history, negative findings or conditional workflows
 can follow the snapshot hash to the canonical record.
 
-The [0.1.17 Surface profile](skill-cyclonedx.md) and the UC01 investigation
-used a CycloneDX BOM as their authority. A future import of a historical BOM
+The [0.1.17 Surface profile](skill-cyclonedx.md) used a CycloneDX BOM as their authority. A future import of a historical BOM
 would retain its digest and provenance and document mapping losses. Implementing the
 claim store and export is future work.
 
@@ -388,8 +387,8 @@ the question unanswered, keep the last supported edge visible and let the user
 choose another branch. A user role or workflow enters the map when a source
 identifies it.
 
-For a case drawn from our own research, the [LibreChat reference architecture](librechat-reference-architecture.md)
-follows the UC01 endpoint selection and saved-memory question through these steps.
+The [synthetic LibreChat example](librechat-reference-architecture.md) follows an
+authentication relationship through two levels of detail.
 
 ## Worked iteration with LibreChat-side visibility
 
