@@ -291,8 +291,8 @@ When the user defers a question, save its exact wording and the user's choice
 to defer it. On reopening, the researcher can quote the question and explain
 who deferred it, even in a fresh conversation. For example, “Which endpoint
 did installation A select?” remains unanswered after the user says “Skip that
-for now.” The brief shows the deferred question. The map gains no selection
-edge. See the [save-and-reopen case](researcher-architecture/review.md#save-and-reopen-a-deferred-question).
+for now.” The saved graph gains no selection edge. A brief requested later includes
+the deferred question. See the [save-and-reopen case](researcher-architecture/review.md#save-and-reopen-a-deferred-question).
 
 **Proposed first encoding.** The low-level design uses JSON Lines (JSONL).
 Each entry carries its predecessor and an inline digest. The last digest
@@ -309,14 +309,26 @@ conclusion it supersedes. The journal preserves the basis of both readings.
 
 ### Generated views
 
-On every save, generate the brief, topology map, perspective artifacts and
-CycloneDX SBOM from the same committed snapshot. Stamp each output with the
-claim-store hash. Where a view makes a finding visible, identify the underlying
-entries so the reader can follow it back to its evidence. Make corrections by
-appending to the journal and regenerating the views. Generated files are
-read-only outputs. A reader can detect a stale view by comparing its stamped
-hash with the selected snapshot. The shared ontology and schema have their own
-release identities.
+During research the skill uses the pinned ontology, including its taxonomy, to
+interpret the investigation’s knowledge graph. As claims are added or corrected,
+the graph reflects the current claim-store snapshot. The skill can use compact
+internal representations and indexes for traversing relationships and finding
+their evidence. Any derived index must be recoverable from the saved claims
+and pinned definitions. Saving preserves everything needed to reopen the
+investigation. Research and save operations produce no external artifacts.
+
+Generate an external artifact only when the user requests it. For example, a
+reader may ask for a human-readable brief or topology map, an ontology extract
+in JSON, or a CycloneDX SBOM. An ontology extract includes the relevant concepts
+and relationships, with examples from the selected Surface where evidence is
+available. Render the requested content in the requested supported format from
+the selected saved snapshot. Stamp the output with its snapshot hash and link
+displayed findings to their supporting entries.
+
+For example, save a Surface after identifying an MCP connection. Reopen it and
+request a brief: the brief describes the connection at that snapshot. If later
+research identifies the server’s tools, save the new claims. The earlier brief
+still describes its original snapshot. Request a new brief to include the tools.
 
 The CycloneDX projection serves inventory and dependency consumers. Map
 identified components, services and supported dependency representations under
