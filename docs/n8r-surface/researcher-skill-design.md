@@ -1,9 +1,15 @@
 # Researcher skill design for design-time investigation
 
-**Proposal.** A designer who can see one part of an AI system should be able to
-ask what a particular configuration allows, inspect the evidence for the answer,
-and see which source would resolve the next uncertainty. One iteration should
-be useful even when it adds no connection to the Surface.
+**Proposal.** The user gives the n8r-surface Researcher one entry point: a
+LibreChat repository. At intake, the researcher knows where to look. The actors,
+workflows and external neighbours of LibreChat are all unknown. The first map
+can show LibreChat as the subject under investigation and the repository as its
+source. It has no evidenced external edges yet.
+
+The user and researcher explore the graph together. They can go wide to follow
+a connection beyond LibreChat, or deep to understand a configuration item inside
+it. Each iteration answers a question or records where the evidence ran out,
+what was asked and what could reopen that path.
 
 ## Historical starting point
 
@@ -12,12 +18,11 @@ already starts from available sources, follows directed connections, distinguish
 product options from selected settings, and keeps observations tied to evidence.
 Its save workflow generates a brief, map and journal from a Surface BOM.
 
-This design carries those research practices forward. Its change is to make the
-reasoning behind a workflow answer inspectable. The researcher sees the same
-finding through three passes and can show exactly which claim changed the
-answer. The proposal concerns the research conversation and its outputs.
-Storage format, vocabulary governance and migration of saved Surfaces are open
-decisions. The [draft model](../../spec/README.md) supplies the shared meanings.
+The proposed skill makes that reasoning inspectable. A reader can see which
+finding changed an answer and how it applies to a workflow. The
+[draft AI Surface Model](../../spec/README.md) supplies the shared meanings.
+Vocabulary governance, detailed encoding of new claim types and migration of
+saved Surfaces remain open design choices.
 
 ## One graph of sourced claims
 
@@ -43,6 +48,31 @@ An open question belongs alongside the claims it concerns. Record which artifact
 could settle it. A missing source leaves the answer unknown. An explicit
 exclusion or a complete effective list can establish absence within its scope.
 
+## Map perspectives and artifacts
+
+Each perspective answers a different question about the same investigation.
+The researcher can produce a focused artifact when it helps the user. An
+artifact identifies the Surface revision it describes and refers back to the
+relevant entities, claims or definitions.
+
+| Perspective | Question it answers | Example artifact |
+| --- | --- | --- |
+| Knowledge graph | What specific things and sourced claims have we found here? | An evidence map with stable entity IDs and inspectable claims. |
+| Taxonomy | How are the things we found classified? | A classified inventory grouping MCP clients and exposed tools under their respective kinds. |
+| Ontology | What does each kind or relationship mean, and which subjects and objects can it connect? | A glossary defining client registration, tool exposure and agent availability. |
+| Schema | What must a claim record so another researcher can interpret and check it? | An annotated claim template showing subject, relationship, object, source location, revision and scope. |
+| Topology | What connects to what, in which direction, across which boundary? | A diagram with a collapsed LibreChat node that expands to show its internal configuration. |
+| Semantics | What could happen under the evidenced conditions? | A conditional interaction account with evidence for each step and explicit gaps. |
+
+The **Surface Model artifact** is the authoritative saved description of this
+Surface revision. It uses CycloneDX SBOM format. The existing
+[Surface profile](skill-cyclonedx.md) uses a CycloneDX 1.7 BOM for inventory
+and selected dependencies, with additional records for evidence and other
+relationships. The proposed perspective artifacts and reader brief draw on
+that one record. A glossary may define “tool” before any tool has been
+identified in this Surface. New relationships and interaction nodes will need
+an explicit mapping before the skill can claim to save them faithfully.
+
 ## Three passes over the same evidence
 
 | Pass | Researcher's question | Visible result |
@@ -59,25 +89,52 @@ Whether the host includes that result in a later inference request depends on
 its result-handling design. Resolving any one of these questions need not
 resolve the others.
 
-## One research iteration
+## Exploring width and depth with the user
 
-1. Start from the source in hand and a question that matters to the reader.
-   A chat interface, user role and downstream service may all be unknown.
-   An identified interface or workflow can guide the first question when available.
-2. Choose the smallest evidence that could change the answer. Follow a
-   configuration reference in its scope. A versioned product guide can explain
-   an available option. A selected setting establishes which option applies.
-   When the reference ends at a private boundary, identify the specific
-   configuration excerpt, document or authorised source needed to continue.
-3. Read the evidence through the three passes. Show the graph before and after,
-   including a narrower edge or an unresolved question where appropriate.
-   Revisit an existing node when a new source clarifies its identity or scope.
-4. Explain what the change means for the workflow, give the next open question
-   and stop at the agreed depth. The researcher can follow that question in a
-   later iteration. The reader gets a short brief whose sentences trace back to
-   the same claims and gaps.
+Start by identifying the supplied repository revision and inspecting the
+LibreChat configuration declarations relevant to the user's question. If the
+user has no workflow in mind, ask which part of LibreChat they want to understand
+and show the first evidenced configuration item or connection they could follow.
+
+- **Depth** follows an internal edge relative to the node being explored.
+  For example, a selected configuration might lead from a LibreChat installation
+  to its MCP client registration labelled “HR”. Inspecting who owns that
+  registration and which agent selects a tool adds detail inside LibreChat.
+  A sample configuration can instead establish that this option exists.
+- **Width** follows an external edge beyond that boundary. If the registration
+  identifies an MCP server, show the connection to that server at the scope the
+  source establishes. If evidence there identifies a separate HR App, extend
+  the map from the server to the app. An unresolved “HR” label leaves the
+  external identity open. The same width and depth choices apply at each
+  newly identified node.
+
+At each step, answer the user's current question as far as the sources allow.
+Show what was inspected, what changed on the map, what that means for a possible
+workflow and which question to pursue next. Offer a concrete choice when two
+directions are useful. The user can ask a new question, answer one, redirect the
+researcher, defer a branch or stop. Record a user's explanation with its scope
+so the next reader can distinguish it from a finding in a file.
+
+For example, after finding an HR registration the skill might ask:
+
+> Would you like to find out which agent can use this connection, or where the
+> connection leads? For the first question, could you share the agent's tool
+> configuration file? For the second, you could mount the integration's source
+> folder, provide its documentation URL, or guide a search by naming the
+> service and the source you want me to look in.
+
+Inspect the resource the user makes available and revisit the same graph.
+A product guide may explain an option; establishing its selection requires
+evidence applicable to this installation. If the resource is unavailable, mark
+the question unanswered, keep the last supported edge visible and let the user
+choose another branch. A user role or workflow enters the map when a source
+identifies it.
 
 ## Worked iteration with LibreChat-side visibility
+
+This example starts **after intake**. Suppose the user supplies three premises
+during exploration. They illustrate a later research question. Finding them in
+a real LibreChat repository would require independent evidence.
 
 **Question.** Does installation A make a tool from the client labelled “HR”
 available to its HR Assistant? If so, which one?
@@ -118,7 +175,10 @@ settle it.
 
 ## Review criterion
 
-Give a reader the three premises and the authentication fixtures. Ask them to
+First give a reader only the repository entry point. Ask what they can draw.
+Expect LibreChat, its source and open questions about its neighbours, actors
+and workflows. Ask for a depth question, a width question and the resource
+that would answer each. Then give the reader the three premises and the authentication fixtures. Ask them to
 identify who owns the client, whether the assistant has an HR tool, and what
 would settle the question. They should be able to trace each answer in the
 brief to a claim or an explicit gap. Then give them only an agent-to-client
