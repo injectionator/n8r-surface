@@ -40,7 +40,21 @@
         "role",
         "id"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "role": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/source"
+          }
+        }
+      }
     },
     "scope": {
       "$ref": "#/definitions/scope"
@@ -48,7 +62,22 @@
     "appliesToRevision": {
       "anyOf": [
         {
-          "$ref": "#/definitions/revision"
+          "allOf": [
+            {
+              "$ref": "#/definitions/revision"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "product",
+                    "configuration"
+                  ]
+                }
+              }
+            }
+          ]
         },
         {
           "type": "null"
@@ -137,11 +166,11 @@
   "definitions": {
     "entity": {
       "type": "string",
-      "pattern": "^entity:[0-9a-f]{32}$"
+      "pattern": "^entity:[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
     },
     "source": {
       "type": "string",
-      "pattern": "^source:[0-9a-f]{32}$"
+      "pattern": "^source:[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
     },
     "revision": {
       "type": "object",

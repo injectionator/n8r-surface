@@ -7,8 +7,9 @@ this documentation change.
 ## Review the proposed contract
 
 - [ ] Open the [specification](README.md) and [decision log](decisions.md).
-  Identify which decision is agreed and which choices apply to the proposed
-  first implementation. Expect the store to be canonical and JSONL provisional.
+  Identify the agreed decisions: canonical claim store with CycloneDX export,
+  durable question deferrals, and TypeScript or JavaScript shipped for Node.js.
+  Expect JSONL to be provisional and Zod optional.
 - [ ] Start with a product guide naming E. Find the binding, scope and rule
   that prevent it from establishing a selection in installation A. Compare the
   next two cases: configuration bound to B, then matching configuration bound

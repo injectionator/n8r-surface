@@ -29,7 +29,9 @@ Implement the helper in TypeScript or JavaScript and bundle it as a standalone
 ES module under the skill's scripts. Target the repository's supported Node.js
 majors (22, 24 and 26). Use Node built-ins for I/O and hashing. Zod is optional
 for runtime shape checks. Any bundled validator must agree with the published
-JSON Schema and pass the same fixtures.
+JSON Schema and pass the same fixtures. The module table gives TypeScript
+source names; JavaScript sources can use the same module boundaries. The
+bundled entry point in either case is `scripts/main.mjs`.
 The proposed first storage backend targets a local POSIX filesystem with hard links,
 atomic rename and directory fsync. Git object access additionally requires a
 local Git executable. Host adapters provide approved local sources. No package
@@ -50,15 +52,17 @@ Call shape: `node scripts/main.mjs OP --store DIRECTORY`. Proposed operations:
 | --- | --- | --- |
 | `init` | Pins for ontology, schema and ruleset | New Surface ID and head |
 | `terms` | `query`, optional `kind` and `limit` (default 10) | Matching IDs, definitions and domain/range, ordered by exact match then term ID |
-| `bind` | Source alias and proposed scope, basis and applicable revision | Confirmed binding ID, source ID and head after trusted user intake |
+| `bind` | `expectedHead`, source alias and proposed scope, basis and applicable revision | Confirmed binding ID, source ID and head after trusted user intake |
 | `append` | `expectedHead`, ordered `proposals` | New head and proposal-local alias → assigned ID/digest map |
 | `validate` | Optional snapshot head (default current) | Pure rule diagnostics and checked pins |
 | `verify` | Snapshot and optional citation IDs | Current three-valued citation results |
 | `render` | Snapshot | Brief and map paths and their common head |
 
-Every mutation of an existing store, including bind, MUST supply expectedHead.
+Every operation that appends journal records to an existing store MUST supply
+`expectedHead`. Rendering writes derived files for the requested snapshot.
 Within a batch, earlier proposals can be named by transient aliases. The helper
-resolves these before validation. The model cannot supply digests, timestamps
+resolves these before validation. The model may reference existing digests and IDs returned by the helper.
+The helper alone assigns new digests, timestamps
 of capture, minted IDs, verification results or binding authority. The common
 response is `{ok,head,data,diagnostics}`. Exit 0 means success, 1 invalid input
 or failed verification, 2 malformed request/unsupported operation or version,
