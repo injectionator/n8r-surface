@@ -257,6 +257,10 @@ review. Never rewrite stored IDs or infer source applicability from a merge.
 
 ## Independent validation and span verification
 
+**First-version limit.** A hosted admin page may show a setting that the
+Researcher can read during the session but cannot capture for later checking.
+Verification of that observation is outside the scope of this version.
+
 Phase one MUST be a pure function of journal prefix and exact pinned resources.
 Return diagnostics sorted by record order, rule ID and JSON pointer. Its
 interface is `check(ruleId,version,record,index,ontology) → diagnostics[]`.
