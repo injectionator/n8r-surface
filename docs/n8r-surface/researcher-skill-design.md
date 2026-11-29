@@ -142,6 +142,58 @@ why that value wins. This precedence order is illustrative. For an agent tool,
 also resolve the identifier to its client registration and account for applicable
 permission or filtering rules. An incomplete derivation leaves availability open.
 
+## Make research rules testable
+
+**Design objective.** For each rule that constrains a saved claim, specify the
+inputs a validator can inspect, the condition it enforces, a diagnostic and
+paired passing and failing examples. Version these rules with the claim schema
+and pin the rule-set revision used to validate each snapshot. Identify any
+part of a rule that requires a researcher to read or judge the evidence.
+
+### Worked rule: installation selection
+
+“Installation A selected endpoint E” is a configured-level claim about A.
+For an asserted selection, require a supporting evidence reference whose
+declared basis establishes a selection and whose applicability covers A, the
+relevant configuration scope and the claimed revision. This requires
+structured metadata on each cited excerpt: evidence basis, applicable subject,
+scope, revision and its role in the claim (selection, option or resolution
+rule, for example). A file extension or the repository containing the excerpt
+does not determine its basis.
+
+| Given the same proposed selection in A | Expected validator result |
+| --- | --- |
+| The only citation is a product guide listing E as supported. | Reject the asserted selection. Explain that the citation supports an option at product scope and request evidence of A's selection. |
+| The guide is accompanied by B's mounted configuration selecting E. | Reject the assertion about A. Identify B as the mismatched installation. |
+| A's mounted configuration at the claimed revision selects E. The guide explains the field. | Accept the configured-level assertion. The configuration supplies selection evidence and the guide supplies context. |
+| A user supplies the selection as an illustrative premise. | Retain it with premise status and user attribution. Projections presenting established selections must exclude it or display its qualification. |
+
+For a derived selection, apply the same test to its supporting claims. A chain
+of inferences referring only to product documentation still lacks evidence of
+selection in A. If applicability is unknown, report the missing input and
+retain the research question. An acceptable diagnostic would read:
+
+> Claim C cites a product option for E. To assert that A selected E, cite the
+> applicable configuration for A. The product option can be recorded now.
+
+### Further rules for the first validator
+
+| Rule | Accept when | Example failure to report |
+| --- | --- | --- |
+| Topology references | Both edge endpoints resolve to Surface entities and the predicate is defined for their kinds in the pinned vocabulary. | A repository source ID occupies the target of a runtime connection. |
+| Effective availability | A scoped resolved readback supports the tool and client mapping, or a derivation links the applicable inputs and resolution rule. | A raw assignment is presented as effective while an applicable override is unresolved. |
+| Absence inferred from a list | The listed contents and an evidenced completeness claim cover the same enumeration, subject, level, revision and scope as the absence conclusion. | A single page from the agent's tool list is used to assert that T is absent. |
+| Observed use | The claim references dated observation evidence for the identified occurrence and operation. | Container health is offered as evidence that a particular turn requested T. |
+| Reconciliation | The resolution identifies the conflicting claim IDs, applicable precedence rule, asserter and scoped outcome. | A winning value is asserted without linking the conflicting inputs. |
+
+On save, validate proposed assertions before exposing them as findings. Report
+the claim ID, failed rule and missing or incompatible evidence. Keep scoped
+premises, contested claims and open questions available with their standing.
+On reopen, use the pinned rules to reproduce the checks. Passing means the
+record meets the declared evidence constraints. Whether a cited excerpt
+actually says what the researcher attributes to it remains an evidence-review
+question. These are acceptance criteria for a future validator.
+
 ## From shared definitions to a reader's answer
 
 | Layer | Scope and artifact | How it is used |
