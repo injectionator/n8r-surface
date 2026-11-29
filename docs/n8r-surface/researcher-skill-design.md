@@ -6,9 +6,9 @@ and a source record. The example identifiers below illustrate their roles.
 
 | Record | Intake meaning |
 | --- | --- |
-| `entity:librechat-product-R` | The product at the inspected revision. Cite implementation, defaults or samples with their individual limits. |
-| `entity:installation-A` | A placeholder for the installation the user wants to investigate. Its existence, deployed revision, actors, agents, workflows and external neighbours await installation-specific evidence. |
-| `source:librechat-repo-R` | A provenance record with repository identity, revision and inspected locations. Claims cite this ID. |
+| `entity:001` | The product at the inspected revision. Cite implementation, defaults or samples with their individual limits. |
+| `entity:002` | A placeholder for the installation the user wants to investigate. Its existence, deployed revision, actors, agents, workflows and external neighbours await installation-specific evidence. |
+| `source:001` | A provenance record with repository identity, revision and inspected locations. Claims cite this ID. |
 
 Keep source IDs and Surface entity IDs in separate namespaces. Topology edge
 endpoints must resolve to Surface entities. The repository appears in evidence
@@ -58,34 +58,75 @@ the distinction, its subject and object kinds, and an example another Surface
 could reuse. Acceptance into a published vocabulary revision makes the new
 predicate available to investigations that adopt it.
 
-The proposed **claim schema** records the subject, relationship and object,
-the source and location supporting that statement, and the revision and scope
-to which it applies. Record the evidence basis as well, such as an illustrative
-premise, product documentation, selected configuration or dated observation.
-A source can support several claims. An unknown revision stays explicit.
-If sources disagree, retain both claims and their scopes for reconciliation.
-Later findings can refine an identity or supersede a claim while preserving
-the revision on which an earlier answer depended.
+## Claim schema
 
-An open question belongs alongside the claims it concerns. Record which artifact
-could settle it. A missing source leaves the answer unknown. An explicit
-exclusion or a complete effective list can establish absence within its scope.
+Each claim states a subject, predicate and object. Its entry digest is a stable
+reference for other claims. The field names below are proposed design terms.
 
-### Claim status and configuration resolution
+| Field | Meaning |
+| --- | --- |
+| `kind` | The kind of assertion, including relationship, identity, completeness or reconciliation. |
+| `status` | Standing in the investigation: **asserted** (put forward as a finding), **premise** (assumed for the inquiry), **contested** (challenged), **superseded** (replaced by a named successor) or **retracted** (withdrawn). |
+| `level` | For claims about capability, selection or use: exists in product, configured, effective or observed. An effective-level claim can be contested. |
+| `assertedBy` | Originator role (source, researcher or user) and a scoped reference identifying which one. The researcher can transcribe a source assertion or make a distinct inference from it. |
+| `evidence` | Evidence basis, source IDs and locations supporting the statement. User explanations retain their attribution. |
+| `derivedFrom` and `rule` | For every inference, references to its input claims and the rule or reasoning used. Include the applicable rule revision when versioned. A direct assertion can cite evidence without a derivation. |
+| `scope` | Where and for whom the claim holds, such as installation A, one agent and the applicable permission context. |
+| `appliesToRevision` | Which product, configuration or other identified revision the assertion describes. |
+| `observedAt` | When the evidence was observed or captured. Keep an unknown time explicit and mark a purely illustrative premise as unobserved. |
 
-Record a status on each claim about capability, selection or use:
+For example, an export inspected on Tuesday can describe Monday's configuration
+revision for one agent. A second agent at that revision has a different scope.
+Saving the journal on Wednesday changes neither the applicable revision nor the
+observation time.
+
+A change of standing appends an attributed claim that references the affected
+claim and gives the reason. The current view derives standing as of its journal
+snapshot. If an input is contested or retracted, flag dependent conclusions for
+review and expose that qualification wherever the conclusion appears.
+
+### Identity, completeness and reconciliation
+
+Mint opaque entity IDs independently of names, kinds and revisions. Record “HR”
+as a label on a client registration. If its configuration names a server, record
+the client-to-server connection. If the server calls an HR App, record a second
+connection. Two records that evidence identifies as the same server can acquire
+a scoped **same-as claim** citing that evidence. If a prior identity combined
+the server and the app, append a **split claim** identifying the prior ID or
+same-as claim and the distinct IDs. Cite what distinguishes them and re-evaluate
+affected edges. Earlier journal entries retain their original references.
+
+A **completeness claim** states what a list enumerates, at which level, scope
+and revision, and cites the evidence for full coverage. For example, an absence
+claim about tool T derived from an effective tool list references both the list
+contents and its completeness claim. A partial page or an export filtered to
+one client leaves broader absence unknown. A directly evidenced exclusion can
+be recorded at the level and scope of the rule that excludes T.
+
+A **reconciliation claim** references conflicting input claims, records who
+resolved them, the applicable precedence rule and its basis, and states the
+outcome within scope. For example, a file enabling a tool and an environment
+override disabling it can both stand as configured inputs. A researcher can
+derive an effective result by citing the rule that selects the override for
+that installation revision. If precedence or applicability is unknown, keep
+the effective answer open and record the unresolved disagreement. The inputs
+remain available even after resolution.
+
+### Claim level and configuration resolution
+
+The ladder for capability, selection or use is
 **exists in product → configured → effective → observed**. Each step answers
 a different question about a named subject. Append a linked claim when a new
 level is supported, preserving the earlier subject, revision and scope.
 
-| Status | What evidence establishes | Tool example |
+| Level | What evidence establishes | Tool example |
 | --- | --- | --- |
 | Exists in product | A capability or default in the identified product revision. A sample illustrates a possible configuration. | Product code supports assigning tools to an agent. |
 | Configured | An installation-specific declaration for the named installation, agent or actor. | An agent definition exported from A declares a tool assignment. |
 | Effective | A scoped resolved readback, or a reproducible derivation from applicable settings and rules. | Tool T is available for this agent's model to request under the resolved configuration. |
 | Observed | A dated observation of the particular event or state claimed. | A turn record identifies a request for T. Successful execution would require its own evidence. |
 
-Evidence basis and status answer different questions. Reading a file is an
+Evidence basis and claim level answer different questions. Reading a file is an
 observation by the researcher; the setting in that file supports a configured
 claim. Unknown and absent apply at a specified level and scope. Observing one
 tool request leaves availability to other agents and at other revisions open.
@@ -131,7 +172,7 @@ including its LF terminators, to identify that snapshot. A later append gives
 a new snapshot while the earlier prefix remains verifiable. These checks
 establish byte identity. Assessing a finding still requires its cited evidence.
 
-For example, if an agent's complete effective tool list establishes absence at
+For example, if an agent's effective tool list and its completeness claim establish absence at
 configuration revision A, and a later list includes the tool at revision B,
 append the new scoped assertion. Both findings can be true. If the researcher
 instead discovers that the first list belonged to a different agent, append a
@@ -232,8 +273,9 @@ export of persisted agent definitions. Their storage location is open.
 **Question.** Does installation A make a tool from the client labelled “HR”
 available to its HR Assistant? If so, which one?
 
-**Before.** Each row has the same source (the illustrative scenario), evidence
-basis (premise), claimed level (configured) and configuration revision (unknown). The endpoint and client
+**Before.** For A, B and C the user is the asserter, the scenario is the source,
+the status is premise and the claimed level is configured. The installation
+revision is unknown and there is no observation time. The endpoint and client
 labels leave their underlying identities unresolved. The relationship phrases below
 illustrate intended meanings for review. A saved assertion would use the
 corresponding predicate from its pinned ontology.
