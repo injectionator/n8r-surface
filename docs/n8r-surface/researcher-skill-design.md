@@ -21,19 +21,33 @@ Its save workflow generates a brief, map and journal from a Surface BOM.
 The proposed skill makes that reasoning inspectable. A reader can see which
 finding changed an answer and how it applies to a workflow. The
 [draft AI Surface Model](../../spec/README.md) supplies the shared meanings.
-Vocabulary governance, detailed encoding of new claim types and migration of
-saved Surfaces remain open design choices.
 
-## One graph of sourced claims
+## Shared vocabulary and constraints
 
-The **knowledge graph** describes this particular Surface. Give an entity a
-stable local identity even when all we know is its label. The **taxonomy**
-classifies entities, for example an installation, agent definition, endpoint,
-configured client, tool or interaction. The **ontology** defines what those
-kinds and their relationships mean. For instance, a client registration
-identifies an integration at the host. A tool is an operation that can be
-exposed through it. Availability relates a particular agent to an operation
-the model may request during a turn.
+The proposed design assigns ownership of the vocabulary to the AI Surface Model
+maintainers. They publish immutable, identifiable ontology revisions for use
+across investigations and consumers. The ontology defines entity kinds and
+relationships, including their direction and the kinds of subjects and objects
+they connect. Its taxonomy is the subclass hierarchy within those definitions.
+Version one includes that hierarchy in the ontology artifact.
+
+Each newly saved Surface pins the ontology identifier and exact revision it
+uses. On reopen, the researcher and other consumers resolve that pin to read
+the claims with their original meanings. If the revision is unavailable, the
+reader reports that limit. Adopting a newer vocabulary creates a successor
+Surface revision with an explicit account of any affected claims. The Surface
+revision, vocabulary revision and source configuration revision identify three
+different things.
+
+During research, local labels such as “HR” can be recorded immediately. When
+the pinned vocabulary lacks a predicate for a source finding, the researcher
+retains the source wording, location and scope in a note and proposes an
+extension for maintainer review. For example, a source may distinguish a tool
+offered by a client from one available to an agent. If the ontology expresses
+only the first relationship, the second stays in the note. A proposal explains
+the distinction, its subject and object kinds, and an example another Surface
+could reuse. Acceptance into a published vocabulary revision makes the new
+predicate available to investigations that adopt it.
 
 The proposed **claim schema** records the subject, relationship and object,
 the source and location supporting that statement, and the revision and scope
@@ -48,38 +62,33 @@ An open question belongs alongside the claims it concerns. Record which artifact
 could settle it. A missing source leaves the answer unknown. An explicit
 exclusion or a complete effective list can establish absence within its scope.
 
-## Map perspectives and artifacts
+## From shared definitions to a reader's answer
 
-Each perspective answers a different question about the same investigation.
-The researcher can produce a focused artifact when it helps the user. An
-artifact identifies the Surface revision it describes and refers back to the
-relevant entities, claims or definitions.
-
-| Perspective | Question it answers | Example artifact |
+| Layer | Scope and artifact | How it is used |
 | --- | --- | --- |
-| Knowledge graph | What specific things and sourced claims have we found here? | An evidence map with stable entity IDs and inspectable claims. |
-| Taxonomy | How are the things we found classified? | A classified inventory grouping MCP clients and exposed tools under their respective kinds. |
-| Ontology | What does each kind or relationship mean, and which subjects and objects can it connect? | A glossary defining client registration, tool exposure and agent availability. |
-| Schema | What must a claim record so another researcher can interpret and check it? | An annotated claim template showing subject, relationship, object, source location, revision and scope. |
-| Topology | What connects to what, in which direction, across which boundary? | A diagram with a collapsed LibreChat node that expands to show its internal configuration. |
-| Semantics | What could happen under the evidenced conditions? | A conditional interaction account with evidence for each step and explicit gaps. |
+| Vocabulary | Shared, versioned ontology including its taxonomy | Supplies the kinds and predicates that producers and consumers use to give claims the same meaning. |
+| Constraints | Shared claim schema | Specifies the fields and references a well-formed assertion must carry. Checking the shape leaves the evidential basis to be assessed. |
+| Assertions | Knowledge graph of one Surface revision | Records identified entities and sourced claims using the pinned vocabulary. A client label belongs here. |
+| Projections | Topology views computed from that graph | Select and arrange claims, for example by expanding LibreChat to show its client registration. Each displayed edge points back to its claim. |
+| Interpretation | Workflow semantics expressed as a conditional account derived from identified claims | Explains what could happen and under which conditions. The brief cites the claims and preserves gaps that affect its answer. |
 
-The **Surface Model artifact** is the authoritative saved description of this
-Surface revision. It uses CycloneDX SBOM format. The existing
-[Surface profile](skill-cyclonedx.md) uses a CycloneDX 1.7 BOM for inventory
-and selected dependencies, with additional records for evidence and other
-relationships. The proposed perspective artifacts and reader brief draw on
-that one record. A glossary may define “tool” before any tool has been
-identified in this Surface. New relationships and interaction nodes will need
-an explicit mapping before the skill can claim to save them faithfully.
+The **Surface Model artifact** is the authoritative saved description of one
+Surface revision. The existing [Surface profile](skill-cyclonedx.md) uses a
+CycloneDX 1.7 BOM for inventory, selected dependencies and additional evidence
+and relationship records. In the proposed design the BOM carries the vocabulary
+pin and the Surface assertions. A topology map or workflow brief identifies
+its source Surface revision. The CycloneDX format version identifies the
+encoding. The ontology pin identifies the meanings used in the assertions.
+The precise encoding of the pin and new claim types, and migration of older
+BOMs, remain implementation decisions.
 
-## Three passes over the same evidence
+## Three researcher passes
 
 | Pass | Researcher's question | Visible result |
 | --- | --- | --- |
-| Ontology | Which things does this source distinguish, and what do its terms mean here? | Named entities, their kinds, relationship meanings and unresolved labels. |
-| Topology | Who owns, selects, calls or exposes what? At which scope? | Directed claims with their sources. Containment can be expanded to show an agent inside its host. A call and its returning data can travel in opposite directions. |
-| Semantics | Under which conditions could an interaction occur, and what could it exchange? | A conditional workflow account. Give an evidenced design-time interaction its own node so claims about participants, inputs, outputs and conditions can refer to it. A particular occurrence needs a distinct record and its own evidence. |
+| Identify | Which entities does the source distinguish? | Give each entity a stable local identity, retain source labels and classify it with the pinned vocabulary where possible. Flag a missing term for review. |
+| Connect | What relationship does the evidence establish, in which direction and scope? | Record a sourced assertion and show its effect on the topology. Installation-level client registration and agent-level tool availability have different subjects. |
+| Interpret | What could happen given those assertions, and what remains open? | Explain the conditional workflow and trace it to claims. When evidence establishes a design-time interaction, record it as a node to which participant and condition claims can refer. A particular occurrence requires its own evidence. |
 
 One topology may support several sequences. In a tool-using design, the agent
 definition supplies configuration, the model may request an operation and the
@@ -144,7 +153,9 @@ available to its HR Assistant? If so, which one?
 
 **Before.** Each row has the same source (the illustrative scenario), evidence
 basis (premise) and configuration revision (unknown). The endpoint and client
-labels leave their underlying identities unresolved.
+labels leave their underlying identities unresolved. The relationship phrases below
+illustrate intended meanings for review. A saved assertion would use the
+corresponding predicate from its pinned ontology.
 
 | Claim | Subject | Relationship | Object | Scope |
 | --- | --- | --- | --- | --- |
@@ -188,3 +199,10 @@ brief to a claim or an explicit gap. Then give them only an agent-to-client
 assignment. The map should gain one edge while the tool identity and any
 executed lookup remain open. This is a design review exercise. Installed-skill
 acceptance would require a later implementation and rehearsal.
+
+For the vocabulary review, give two investigations the same ontology pin and
+different local labels for their MCP clients. A reader should be able to find
+both registrations using the same predicate. Then supply a finding that the
+pinned ontology cannot express. Expect a sourced note and an extension proposal.
+Check that the earlier Surface still resolves its original definitions after a
+later vocabulary revision introduces the term.
