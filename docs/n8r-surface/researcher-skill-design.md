@@ -72,15 +72,56 @@ exclusion or a complete effective list can establish absence within its scope.
 | Projections | Topology views computed from that graph | Select and arrange claims, for example by expanding LibreChat to show its client registration. Each displayed edge points back to its claim. |
 | Interpretation | Workflow semantics expressed as a conditional account derived from identified claims | Explains what could happen and under which conditions. The brief cites the claims and preserves gaps that affect its answer. |
 
-The **Surface Model artifact** is the authoritative saved description of one
-Surface revision. The existing [Surface profile](skill-cyclonedx.md) uses a
-CycloneDX 1.7 BOM for inventory, selected dependencies and additional evidence
-and relationship records. In the proposed design the BOM carries the vocabulary
-pin and the Surface assertions. A topology map or workflow brief identifies
-its source Surface revision. The CycloneDX format version identifies the
-encoding. The ontology pin identifies the meanings used in the assertions.
-The precise encoding of the pin and new claim types, and migration of older
-BOMs, remain implementation decisions.
+## What a save preserves
+
+The proposed **canonical Surface record is an append-only claim store**. This
+store is also the research journal. Its entries record sourced assertions,
+questions, decisions and corrections in research order. Reading the log up to
+a particular revision gives the knowledge graph for that revision. A claim
+about a conditional interaction carries the conditions and the supporting claim
+references. A scoped finding of absence needs evidence. An unanswered question
+can point to the missing evidence without adding a negative edge.
+
+Use JSON Lines (JSONL) for the first design. Each line holds one immutable
+entry. The opening entry identifies the Surface, record format and pinned
+ontology. Hash the exact stored UTF-8 bytes of an entry, excluding its line
+terminator, to give it a content address. Keep digests and optional signatures
+over those digests outside the hashed entry so a claim can be independently
+verified or signed. Hash the complete ordered log through the saved revision,
+including its LF terminators, to identify that snapshot. A later append gives
+a new snapshot while the earlier prefix remains verifiable. These checks
+establish byte identity. Assessing a finding still requires its cited evidence.
+
+For example, if an agent's complete effective tool list establishes absence at
+configuration revision A, and a later list includes the tool at revision B,
+append the new scoped assertion. Both findings can be true. If the researcher
+instead discovers that the first list belonged to a different agent, append a
+correction referencing the original entry by digest and explaining which
+conclusion it supersedes. The journal preserves the basis of both readings.
+
+### Generated views
+
+On every save, generate the brief, topology map, perspective artifacts and
+CycloneDX SBOM from the same committed snapshot. Stamp each output with the
+claim-store hash. Where a view makes a finding visible, identify the underlying
+entries so the reader can follow it back to its evidence. Make corrections by
+appending to the journal and regenerating the views. Generated files are
+read-only outputs. A reader can detect a stale view by comparing its stamped
+hash with the selected snapshot. The shared ontology and schema have their own
+release identities.
+
+The CycloneDX projection serves inventory and dependency consumers. Map
+identified components, services and supported dependency representations under
+a versioned export mapping. For example, a selected dependency can appear in
+the BOM while a question about whether an agent may request a tool stays in the
+journal. Document the export scope and omissions alongside the BOM. Consumers
+that need scope, evidence history, negative findings or conditional workflows
+can follow the snapshot hash to the canonical record.
+
+The [0.1.17 Surface profile](skill-cyclonedx.md) and the UC01 investigation
+used a CycloneDX BOM as their authority. A future import of a historical BOM
+would retain its digest and provenance and document mapping losses. The JSONL
+store and exporters described here are proposed behavior.
 
 ## Three researcher passes
 
@@ -206,3 +247,10 @@ both registrations using the same predicate. Then supply a finding that the
 pinned ontology cannot express. Expect a sourced note and an extension proposal.
 Check that the earlier Surface still resolves its original definitions after a
 later vocabulary revision introduces the term.
+
+For save review, start with an unresolved tool assignment. Save, then add
+evidence for an assignment and save again. Expect the first journal prefix to
+retain its digest, the second snapshot to carry the new claim, and every
+regenerated view to identify the second snapshot. The BOM can omit agent
+availability under its inventory mapping. The brief should explain the change
+and lead the reader to its evidence in the journal.

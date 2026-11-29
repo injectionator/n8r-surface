@@ -9,8 +9,8 @@ The strongest answer concerns configuration. Investigators identified a running
 LibreChat application and connector, read the application's endpoint selection,
 and confirmed its database binding. Whether a particular turn reached the model,
 read a saved memory or wrote a conversation remains open. This account uses the
-public UC01 research pinned below. The underlying Surface Model artifact is the
-private CycloneDX BOM, revision 013. The diagram selects the parts needed to
+public UC01 research pinned below. UC01 used the historical save format. Its authoritative
+record is the private CycloneDX BOM, revision 013. The diagram selects the parts needed to
 answer this question. [UC01 investigation record][journal]
 
 ## Connections around LibreChat
