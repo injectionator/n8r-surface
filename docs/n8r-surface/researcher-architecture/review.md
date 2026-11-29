@@ -22,7 +22,7 @@ this documentation change.
 
 ## Maintainer golden fixtures for implementation
 
-Use synthetic local sources, fixed helper clock/ID factories and pinned resources.
+Use the Node.js test runner (`node --test`) with synthetic local sources, fixed helper clock/ID factories and pinned resources.
 Keep input JSON, initial journal, expected stdout/exit and post-operation head
 together. On failure, compare the diagnostic code, pointer and preserved head.
 Positive cases must check the resulting claim, snapshot and view stamps.
@@ -36,7 +36,7 @@ Positive cases must check the resulting claim, snapshot and view stamps.
 | Allowed predicate on a subclass; source ID as endpoint, wrong class or missing ID | Accept subclass; reject with typed diagnostic. Also reject cyclic subclass definitions on load. |
 | A covers A/H; A/H versus A/J; unscoped premise | Confirm coverage, disjointness and scope.empty respectively. |
 | Git fixture with CRLF and final line without LF; changed range; missing checkout | Verified, failed, unverified. Exact bytes determine the digest. Reopen preserves the saved receipt. |
-| Competing writers at same head; one crashes before rename; writer loses acknowledgement after rename | One winner; ignore the temporary segment; recover the committed head and inspect the suffix before retry. |
+| Competing writers at same head; one crashes before link; writer loses acknowledgement after link | One winner; ignore the temporary segment; recover the committed head and inspect the suffix before retry. |
 | Torn final segment; stale view stamp | Integrity error leaves original bytes intact; stale view regenerates from the selected head. |
 | Safe synthetic credential-shaped input | Default persisted journal, views and diagnostics contain no raw span, secret or private path. Sensitive span can be omitted or replaced with an approved redacted capture. |
 

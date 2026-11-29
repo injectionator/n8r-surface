@@ -25,22 +25,26 @@ versioned contracts.
 
 ## Components and wire interface
 
-Package a Python 3.9+ standard-library helper under the skill's scripts.
-The proposed first storage backend targets a local POSIX filesystem with file locks,
+Implement the helper in TypeScript or JavaScript and bundle it as a standalone
+ES module under the skill's scripts. Target the repository's supported Node.js
+majors (22, 24 and 26). Use Node built-ins for I/O and hashing. Zod is optional
+for runtime shape checks. Any bundled validator must agree with the published
+JSON Schema and pass the same fixtures.
+The proposed first storage backend targets a local POSIX filesystem with hard links,
 atomic rename and directory fsync. Git object access additionally requires a
 local Git executable. Host adapters provide approved local sources. No package
 installation, source execution or network fetch is part of validation.
 
 | Proposed module | Responsibility |
 | --- | --- |
-| `main.py` | Read one UTF-8 JSON object from stdin, dispatch an operation, emit one JSON result on stdout. |
-| `ontology.py`, `scope.py` | Resolve pinned resources, compile type closure and compare typed scope constraints. |
-| `rules.py`, `reduce.py` | Validate records and compute standing, support and diagnostics without I/O. |
-| `intake.py`, `citations.py` | Obtain user-confirmed source bindings, read allowed bytes and return citation receipts. |
-| `store.py` | Mint identifiers, stamp captures, compare expected head, append and recover. |
-| `views.py` | Render the brief and map from one validated snapshot. |
+| `main.ts` | Read one UTF-8 JSON object from stdin, dispatch an operation, emit one JSON result on stdout. |
+| `ontology.ts`, `scope.ts` | Resolve pinned resources, compile type closure and compare typed scope constraints. |
+| `rules.ts`, `reduce.ts` | Validate records and compute standing, support and diagnostics without I/O. |
+| `intake.ts`, `citations.ts` | Obtain user-confirmed source bindings, read allowed bytes and return citation receipts. |
+| `store.ts` | Mint identifiers, stamp captures, compare expected head, append and recover. |
+| `views.ts` | Render the brief and map from one validated snapshot. |
 
-Call shape: `python3 main.py OP --store DIRECTORY`. Proposed operations:
+Call shape: `node scripts/main.mjs OP --store DIRECTORY`. Proposed operations:
 
 | OP | Request | Success result |
 | --- | --- | --- |
@@ -66,7 +70,7 @@ code, input pointer and relevant reference. They MUST omit raw excerpt values.
 ### Installation-selection transaction
 
 A proposed invocation from the skill bundle is
-`python3 scripts/main.py append --store "$surface_dir"`. The operation reads
+`node scripts/main.mjs append --store "$surface_dir"`. The operation reads
 one object with this shape (angle-bracket strings denote values returned by
 earlier calls). In this example the application, endpoint and configuration
 source have already been registered. The source binding covers A, revision C1
@@ -303,16 +307,18 @@ authorise a new read, command, binding or rule change.
 The candidate store uses immutable JSONL **transaction segments**. A segment
 contains one atomic batch of records. `segments/000000000001.jsonl` starts
 the journal; successive numeric names append transactions. Readers replay a
-contiguous sequence in order. `writer.lock` is a stable advisory lock file.
+contiguous sequence in order. Each final segment name may be claimed only once.
 Generated `views/<head-hex>/brief.md` and `map.json` can be rebuilt.
 Private source mappings are held outside this tree.
 
 Canonical bytes for digest input are UTF-8 compact JSON, sorted ASCII keys,
 unescaped Unicode scalar values, no insignificant whitespace or terminal LF.
-Use Python `json.dumps(sort_keys=True, ensure_ascii=False, separators=(",",":"),
-allow_nan=False)` after validation. Reject duplicate keys, non-ASCII keys,
-surrogates, floats and integers outside the exact 53-bit signed magnitude
-range. Preserve string contents without Unicode normalization. Each digest
+Reject duplicate keys at parse time, non-ASCII keys, unpaired surrogates and
+numbers outside Number.isSafeInteger. Preserve array order. Recursively emit
+object members in ASCII key order, writing each key and scalar with
+`JSON.stringify`. Emit sorted members directly because JavaScript object
+enumeration reorders integer-like keys. Encode the result as UTF-8 without
+Unicode normalization. Each digest
 is `sha256:` plus the lowercase hex SHA-256 of the canonical object
 `{"prev":previousDigestOrNull,"body":body}`. Store that digest inline with
 the two input fields as a canonical JSON object followed by LF. Only genesis
@@ -320,17 +326,18 @@ has null prev. The last record digest is the snapshot head and commits to
 the entire prefix. Identical propositions from different sources or at different
 positions may have different entry digests. Entity identity is independent.
 
-A writer MUST acquire the OS lock, re-read the current tip, compare expectedHead,
-then validate the full candidate batch against that prefix. Only prior-digest
-references are legal. Write the batch to a private temporary file in
-`segments/`, fsync it, rename to its unused final sequence number under lock,
-then fsync the directory before acknowledging success. Initial directory
+A writer MUST read the current tip, compare expectedHead and validate the full
+batch against that prefix. Only prior-digest references are legal. Write and
+sync a unique temporary file in `segments/`, close it, then publish it with
+`fs.link(temp, nextSegment)`. Competing writers from one prefix target the
+same name. EEXIST means a stale head (exit 4). The winning writer syncs the
+directory before acknowledgement and can unlink its temporary name. Initial directory
 creation must also be durable. Each new digest costs one bounded record hash.
 A cold integrity audit still reads the full prefix. A reader snapshots the
 last visible final segment at open and verifies through that point. Concurrent
 losers receive the current head and must rebase proposals deliberately.
 
-A crash before rename leaves an ignored temporary file. A crash after rename
+A crash before link leaves an ignored temporary file. A crash after link
 may leave a complete committed batch without acknowledgement. On a stale-head
 retry inspect the committed suffix before proposing again. Missing segments,
 bad links, missing final LF or torn committed lines stop replay with an
