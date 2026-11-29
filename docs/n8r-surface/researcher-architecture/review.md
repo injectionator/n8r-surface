@@ -122,3 +122,84 @@ retain its digest, the second snapshot to carry the new claim, and every
 regenerated view to identify the second snapshot. The BOM can omit agent
 availability under its inventory mapping. The brief should explain the change
 and lead the reader to its evidence in the journal.
+
+## Inspect the populated filesystem and housekeeping design
+
+Prerequisite: open this branch's documentation and examples in GitHub or a local
+file viewer. This is a reading exercise; no skill installation, terminal work,
+state changes or cleanup are required of the tester.
+
+- [ ] Open the [fixture guide](../../../examples/researcher-claim-store/README.md).
+  Follow its ontology, schema and ruleset links. Expect taxonomy inside the
+  ontology, exact resource pins in the first journal segment, and the ruleset
+  explicitly labelled declarative rather than executable.
+- [ ] Open C1, its binding/citation/claim and the earlier map using the guide's
+  links. Expect one configured E1 selection supported by line 2, plus a visibly
+  qualified HR-registration premise. Neither edge establishes actual use.
+- [ ] Open the next segment and the current map. Expect an explicit
+  configuration-change replacement selecting E2, unchanged HR premise, and an
+  earlier snapshot that still selects E1. The journal retains both discoveries.
+- [ ] Open the final segment and current brief. Expect the exact question
+  “Has installation A used its selected endpoint?” attributed as deferred by
+  the user. Last discovery stays 26 November 2026 at 14:18 UTC. Compare the
+  record digests through the fixture's snapshot lookup.
+- [ ] Open the [housekeeping report and cleanup contract](housekeeping.md).
+  Expect configurable count, logical-byte and age thresholds, a complete-scan
+  qualification, exact cleanup preview and a user-confirmation requirement.
+  In the illustrated larger workspace, cleanup removes only generated views
+  and still leaves the count/size warnings active. Compare the protected list
+  with the [filesystem ownership table](filesystem.md#what-lives-where).
+- [ ] Read [first-host trusted intake](README.md#first-host-trusted-intake) and
+  the consistency review below. Expect an explicit host feasibility gate,
+  JSONL/default thresholds still proposed, and no claim of installed helper or
+  cleanup success.
+- [ ] Report **Pass**, **Fail** or **Blocked**, giving the branch revision,
+  section and first mismatch. For a failure, include the expected and actual
+  visible finding. A document-reading Pass does not accept the future product.
+
+### Maintainer preparation and technical evidence
+
+From the repository root, run the fixture check before the reading exercise:
+
+```sh
+python3 -m unittest discover -s tests -p 'test_researcher_store_example.py' -v
+```
+
+Expect three tests, exit 0, no fixture writes. It checks canonical bytes and
+hashes, exact pins, local IDs/references, synthetic citation spans, applicable
+scope/revision, discovery reduction and both requested views. Run the repository
+Markdown, offline-link, citation and whitespace checks as well. These checks
+provide document/fixture integrity evidence, not installed helper acceptance.
+
+## Consistency review before implementation planning
+
+| Check | Finding and disposition |
+| --- | --- |
+| Saved state and definitions | The populated example pins exact resources and shows journal → graph → requested views. Taxonomy remains inside the ontology. No second canonical graph or BOM is introduced. |
+| Later discoveries and corrections | Explicit discovery publication and replacement fields now define how E2 replaces E1 while preserving an unexamined premise. Correction uses a distinct reason. General removals and migration stay outside slice one. |
+| Save versus output generation | Saving commits research only. Rendering takes an explicit requested-view list. View manifests support detection of user edits and safe cleanup preview. |
+| Growth and cleanup | Count/bytes/age warnings, snooze and exact confirmed plans are specified. No quota-driven journal pruning. Default values and helper operations remain proposals for sign-off. |
+| Trusted host intake | Receipt authenticity for binding and deletion remains unproved. The first implementation planning task must identify/test a host adapter. Without it, retain premises and usage reports; block installation assertions and deletion. |
+| Reopen and citation checks | Missing source access affects only a fresh citation report. Missing or altered pinned definitions blocks validation. Earlier stored receipts and journal heads remain unchanged. |
+| First slice versus wider journey | The populated endpoint-selection fixture is the bounded slice. The LibreChat/hr-app paper journey illustrates a wider goal; its derived service-attribution rules and full agent workflow are not implied additions to slice one. |
+| Decision and acceptance status | Canonical store, durable deferrals, runnable JavaScript and retained discoveries are agreed. Housekeeping is an authorised requirement; encoding/defaults/intake mechanism remain design proposals or gates. Runtime, secure-host feasibility and live human acceptance remain future work. |
+
+The design can inform planning after the maintainer reviews these proposals.
+No implementation, review-readiness, merge or release approval follows from this
+documentation increment or its passing integrity checks.
+
+### Documentation rehearsal record
+
+On 29 November 2026, the developing agent followed the linked fixture-reading
+tasks and independently read back the authored records and views in the normal
+checkout. The bounded result was Pass: earlier E1/current E2, retained HR premise,
+exact deferred question and unchanged last discovery time. The synthetic spans,
+resource pins, hash chain and manifests passed the three focused integrity checks;
+all 27 offline Python fixture/workflow tests passed. The three claim bodies also
+passed Draft 7 schema validation with date-time checking. Markdown lint 0.24.0,
+lychee 0.24.2 offline links/anchors, cffconvert 2.0.0 and whitespace checks passed.
+
+The housekeeping reading exercise confirms the specified offer and protection
+boundary only. No usage scanner, trusted intake adapter, cleanup helper, installed
+reopen or live model behaviour was executed. Human design acceptance and all
+implementation acceptance remain open.

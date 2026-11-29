@@ -1,0 +1,287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Proposed Surface claim body",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/definitions/payload"
+    },
+    "status": {
+      "enum": [
+        "asserted",
+        "premise"
+      ]
+    },
+    "level": {
+      "enum": [
+        "exists",
+        "configured",
+        "effective",
+        "observed",
+        null
+      ]
+    },
+    "assertedBy": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "source",
+            "researcher",
+            "user"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "role",
+        "id"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "role": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/source"
+          }
+        }
+      }
+    },
+    "scope": {
+      "$ref": "#/definitions/scope"
+    },
+    "appliesToRevision": {
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/definitions/revision"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "product",
+                    "configuration"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "citation": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "role": {
+            "enum": [
+              "option",
+              "selection",
+              "observation",
+              "rule",
+              "context",
+              "coverage"
+            ]
+          }
+        },
+        "required": [
+          "binding",
+          "citation",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "derivedFrom": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "rule": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "payload",
+    "status",
+    "level",
+    "assertedBy",
+    "scope",
+    "appliesToRevision",
+    "observedAt",
+    "evidence",
+    "derivedFrom",
+    "rule"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "entity": {
+      "type": "string",
+      "pattern": "^entity:[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^source:[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$"
+    },
+    "revision": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "surface",
+            "ontology",
+            "product",
+            "configuration",
+            "schema",
+            "ruleset",
+            "export-mapping"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rev": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "rev"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "$ref": "#/definitions/entity"
+        },
+        "installation": {
+          "$ref": "#/definitions/entity"
+        },
+        "agent": {
+          "$ref": "#/definitions/entity"
+        },
+        "actor": {
+          "$ref": "#/definitions/entity"
+        },
+        "environment": {
+          "$ref": "#/definitions/entity"
+        }
+      }
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "relationship"
+            },
+            "subject": {
+              "$ref": "#/definitions/entity"
+            },
+            "predicate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object": {
+              "$ref": "#/definitions/entity"
+            }
+          },
+          "required": [
+            "kind",
+            "subject",
+            "predicate",
+            "object"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "completeness"
+            },
+            "collection": {
+              "$ref": "#/definitions/entity"
+            },
+            "enumerates": {
+              "type": "string",
+              "minLength": 1
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/entity"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "collection",
+            "enumerates",
+            "members"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

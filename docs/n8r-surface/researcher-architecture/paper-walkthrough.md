@@ -157,3 +157,25 @@ only text, explain the limitation in the preview and offer a rendered image.
 Report “Prepared privately” and give the user the selected document. Sharing
 requires the user's choice of artifact and destination. Other previews stay
 private. An SBOM, ontology extract or schema export each needs its own request.
+
+## Review storage growth
+
+> How many files and how much space is this workspace using? Show me anything
+> old that I could clean up, without deleting it yet.
+
+Show measured totals, the configured count/size/age thresholds and whether the
+scan completed. Offer a preview of generated views that can be rebuilt, with
+exact paths, dates, sizes and remaining protected totals. Age does not make
+saved research disposable. See the [illustrative larger-workspace report](housekeeping.md#preview-a-cleanup);
+its figures are not measurements of this walkthrough.
+
+> Keep the research and evidence. Remove only the generated views in the plan
+> I have just approved.
+
+The host records approval for that exact plan. Recheck it, remove only the
+unchanged listed generated files and report the result and remaining warnings.
+The journal head, deferred question and last discovery time stay unchanged.
+Reopening still recovers the map; requesting a deleted view rebuilds it from
+its snapshot. If trusted confirmation is unavailable, explain the blocker and
+retain the preview without deleting. “Keep everything” or a reminder date also
+leaves the files untouched. This remains a proposed interaction.

@@ -9,6 +9,9 @@
 | Proposed for the slice | Evidence binding belongs to user intake. Separate deterministic validation from I/O-based verification. | A model cannot grant a product guide installation scope. Offline replay is reproducible even when the original source is inaccessible. |
 | Proposed for the slice | Store locators and digests by default. Release quotations only after span-specific clearance. | Verification remains possible without persisting source text. Sensitive or guessable values may require a separate redacted capture. |
 | Agreed | Update the current map from timestamped discoveries and retain each earlier discovery. | Readers can reopen prior findings. A later discovery updates the node or edge it examined within the same scope. |
+| Agreed requirement; mechanism proposed | Make storage growth visible and offer user-controlled cleanup based on file count, bytes and age. | User authorised this design increment. Default thresholds and helper operations remain proposals; routine cleanup protects journal history, pinned definitions and evidence. |
+| Proposed for the slice | Bundle exact pinned resources with each store; use explicit discovery replacements. | Reopen has its original definitions, and a later finding cannot silently erase an unrelated edge. See the populated filesystem. |
+| Host feasibility gate | Authenticate binding and deletion confirmation outside model-written requests. | The installed Codex adapter is unproved. Plan and verify this boundary before accepting installation assertions or applying cleanup. |
 
 ## Existing work and mapping boundary
 

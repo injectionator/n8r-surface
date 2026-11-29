@@ -1,0 +1,27 @@
+{
+  "revision": {
+    "kind": "ruleset",
+    "id": "example-selection",
+    "rev": "1"
+  },
+  "status": "Proposed declarative fixture; no executable validator is supplied.",
+  "rules": [
+    {
+      "id": "provenance",
+      "version": 1,
+      "requires": "Asserted leaves cite prior bindings and citations; premises retain user attribution."
+    },
+    {
+      "id": "types",
+      "version": 1,
+      "requires": "Endpoints resolve to entities admitted by the pinned predicate domain and range."
+    },
+    {
+      "id": "scope",
+      "version": 1,
+      "requires": "Selection binding covers subject, installation scope and configuration revision."
+    }
+  ],
+  "discoveryReduction": "Apply explicit replacements only; retain all unexamined claims.",
+  "implementation": "Future helper must implement these rules; this file is an inspectable rule inventory."
+}

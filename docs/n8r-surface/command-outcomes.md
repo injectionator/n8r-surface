@@ -709,3 +709,31 @@ Supply another source and expect progress rather than repeated intake. Saving
 requires observed helper/runtime/delivery capabilities; otherwise retain copyable
 findings and name the blocked step. No credentials in chat or target mutations.
 See [exact interactions, readback and verification status](first-use-access.md).
+
+## Proposed claim-store skill interactions (#99)
+
+The [research design](researcher-skill-design.md) and its
+[internal helper inventory](researcher-architecture/README.md#components-and-wire-interface)
+propose a replacement save/reopen contract. They do not change the installed
+BOM-authority skill or add public `n8r-surface` commands. The wider staging
+[paper walkthrough](researcher-architecture/paper-walkthrough.md) is a product
+journey; the first implementation slice is the narrower endpoint-selection task.
+
+Given a saved private claim-store investigation, ask “Reopen this Surface.”
+Expect the same head, current map, last discovery time and exact deferred
+question with user attribution. Given an explicit brief/map request, expect
+snapshot-stamped outputs; saving alone produces no external view files. See the
+[populated saved state](researcher-architecture/filesystem.md) and
+[proposed acceptance](researcher-architecture/review.md).
+
+Given managed storage at a configured file-count, byte-size or age threshold,
+open the workspace or ask “How much space is this research using?” Expect
+qualified measured totals and an offer to review cleanup. Ask for a preview,
+then decline: expect no deletion. Confirm one exact plan through trusted host
+intake: expect only its unchanged generated views removed, accurate totals and
+unchanged journal heads, resources and evidence. A stale plan or unavailable
+trusted intake blocks deletion. See the [housekeeping contract and cases](researcher-architecture/housekeeping.md).
+
+**Progress:** specified here; helper implementation, host feasibility, live
+fresh-session rehearsal and human acceptance remain open. The synthetic fixture
+checks document integrity rather than installed product behaviour.

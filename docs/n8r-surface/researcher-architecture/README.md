@@ -5,7 +5,8 @@ architectural decision is that the append-only claim store is canonical and
 CycloneDX is an export. JSONL is the candidate encoding exercised by this
 design. The [research method](../researcher-skill-design.md) explains the user
 experience. The [decision log](decisions.md) distinguishes agreed choices from
-proposals. The [review plan](review.md) defines acceptance. MUST denotes a requirement
+proposals. The [review plan](review.md) defines acceptance. The [populated filesystem](filesystem.md)
+and [storage housekeeping](housekeeping.md) complete the saved-state examples. MUST denotes a requirement
 for a conforming implementation of this proposed slice. This specification
 governs its wire and storage contracts where the overview is less specific.
 
@@ -18,9 +19,10 @@ binds appropriate configuration. The first implementation MUST support a local
 journal, ontology lookup, relationship claims, provenance/type/scope rules,
 citation verification and two generated views. A slice reader MUST report an
 unsupported kind or version before generating an incomplete authoritative view.
-CycloneDX export, signing and ontology extensions are
-later increments. Existing BOM readers and historical saves follow their own
-versioned contracts.
+Usage warnings and confirmed cleanup of generated views belong to the slice;
+see the [housekeeping contract](housekeeping.md). CycloneDX export, signing,
+ontology migration/extensions and general claim removal are later increments.
+Existing BOM readers and historical saves follow their own versioned contracts.
 
 ## Components and wire interface
 
@@ -55,7 +57,8 @@ Call shape: `node scripts/main.mjs OP --store DIRECTORY`. Proposed operations:
 | `append` | `expectedHead`, ordered `proposals` | New head and proposal-local alias → assigned ID/digest map |
 | `validate` | Optional snapshot head (default current) | Pure rule diagnostics and checked pins |
 | `verify` | Snapshot and optional citation IDs | Current three-valued citation results |
-| `render` | Snapshot | Brief and map paths and their common head |
+| `render` | Snapshot and explicit `views` list (`brief`, `map`, or both) | Requested paths, manifest and their common head |
+| `usage`, `cleanup-plan`, `cleanup-apply` | See [housekeeping inputs and results](housekeeping.md#proposed-helper-and-skill-boundary) | Usage, exact preview, or confirmed deletion of generated views |
 
 Every operation that appends journal records to an existing store MUST supply
 `expectedHead`. Rendering writes derived files for the requested snapshot.
@@ -90,7 +93,7 @@ installation to endpoint as functional for this synthetic fixture only.
       "path": "endpoint.example.json", "start": 2, "end": 2
     },
     {
-      "type": "claim",
+      "type": "claim", "alias": "selection",
       "value": {
         "payload": {
           "kind": "relationship", "subject": "<installation A ID>",
@@ -103,14 +106,20 @@ installation to endpoint as functional for this synthetic fixture only.
         "evidence": [{"binding": "<confirmed binding digest>", "citation": "@field", "role": "selection"}],
         "derivedFrom": [], "rule": null
       }
+    },
+    {
+      "type": "discovery",
+      "claims": ["@selection"], "replacements": []
     }
   ]
 }
 ```
 
 The helper gets the commit from the binding, reads line 2, stamps the receipt,
-resolves `@field` to its prior digest and fills `observedAt` from capture for
-this direct read. It returns the new head and the accepted record digests in
+resolves `@field` and `@selection` to prior digests, fills `observedAt` from
+capture for this direct read and stamps the closing discovery time. A discovery
+proposal supplies `claims` and `replacements`; the helper constructs its stored
+value with `at`. The claim and closing discovery commit in the same transaction. It returns the new head and the accepted record digests in
 order. A source mismatch rejects the whole batch and preserves the old head.
 For an empty store the preceding operations are init, append typed entities,
 then bind. For a premise the evidence array may be empty and observedAt is null.
@@ -123,7 +132,9 @@ immutable definition revisions. Entity records introduce an entity ID, kind
 and safe display label. Binding records introduce a source and its authority.
 Citation records identify one span and its save-time receipt. Claim records
 use the [per-kind JSON Schema](claim.schema.json). Historical views
-use only the discoveries through the requested head.
+use only the discoveries through the requested head. The [record layouts](filesystem.md#record-bodies-in-the-example)
+define header pins, entities, bindings, citations and discovery publication. The
+example also defines the explicit replacement record fields used by reduction.
 
 ### Saving a deferred question
 
@@ -202,9 +213,27 @@ A host offering only model-writable input can retain a premise and ask for
 trusted intake. Changes require a new confirmed binding. Private machine paths
 are resolved through a local source map outside the private investigation journal.
 
+### First-host trusted intake
+
+The proposed Codex adapter presents the exact binding or cleanup plan through a
+user-operated intake surface. User interaction there yields a host-authenticated
+receipt scoped to those exact values; the model-facing helper request cannot
+mint that receipt. A terminal prompt is usable only if the host can distinguish
+the user response from agent tool input. A TTY flag, `confirmedBy` field or
+model-written receipt file alone is insufficient. The host must authenticate
+receipt origin and prevent reuse for different values.
+
+This PR does not establish that the installed Codex host supplies that boundary.
+Implementation planning must identify and test the adapter first. If the chosen
+host cannot provide it, retain attributed premises and read-only usage reporting;
+installation assertions and deletion stay blocked. Do not replace the requirement
+with model-reported consent. No new trusted-host capability is claimed here.
+
 ## Ontology and the current map
 
-The pinned ontology has `revision`, `classes` and `predicates`. Each class
+The pinned ontology has `revision`, `classes`, `predicates` and `scopeDimensions`.
+The last maps each permitted scope dimension to a class ID resolved by the same
+type closure. Each class
 has `id,label,definition,parents[]`. Each predicate has
 `id,label,definition,domain[],range[],functional`. The loader rejects duplicate
 IDs, missing terms and subclass cycles, then computes reflexive transitive
@@ -213,6 +242,7 @@ case-folded substrings of IDs and labels. Return at most 50 results per query. T
 skill entry point points to `terms`; a glossary uses the same IDs. The entire
 ontology is available to code while only matching terms go to the researcher.
 
+Use the [discovery publication and replacement rules](filesystem.md#discovery-and-replacement).
 Group the findings from each discovery under its UTC research timestamp.
 Keep its saved snapshot in the journal. To build the current map, apply
 discoveries in research order. Update the node detail or edge actually
@@ -294,7 +324,12 @@ contains one atomic batch of records. `segments/000000000001.jsonl` starts
 the journal; successive numeric names append transactions. Readers replay a
 contiguous sequence in order. Each final segment name may be claimed only once.
 Generated `views/<head-hex>/brief.md` and `map.json` can be rebuilt.
-Private source mappings are held outside this tree.
+Private source mappings are held outside this tree. Keep exact pinned resource
+bytes under `resources/`, with the revisions, relative paths and byte digests in
+the genesis header. Missing or altered resources block validation. The first slice
+keeps those pins fixed; migration needs a later contract. Usage measurement and
+cleanup follow the [housekeeping boundary](housekeeping.md); journal segments,
+required resources and evidence are protected regardless of age or size.
 
 Canonical bytes for digest input are UTF-8 compact JSON, sorted ASCII keys,
 unescaped Unicode scalar values, no insignificant whitespace or terminal LF.
@@ -331,11 +366,14 @@ prefix into a new store only with explicit user direction. No silent truncation.
 The head digest verifies a supplied history; detection of replacement with an
 older valid prefix requires an independently retained expected head.
 
-Both renderers consume the same reduced snapshot and include its typed Surface
-reference. The brief cites claim digests and identifies premises, gaps and
+Render only the explicitly requested views. Both renderers consume the same
+reduced snapshot and include its typed Surface reference. The brief cites claim digests and identifies premises, gaps and
 citation qualifications. The map contains entity nodes, typed edges and their
 claim refs. A source ID is never a topology endpoint. Generate each view via a
-temporary file and rename. A missing view or mismatched stamp is stale and
-can be regenerated from the requested snapshot. Failed rendering leaves the
+temporary file and rename, under the local renderer/cleanup maintenance guard.
+Publish a snapshot-stamped manifest of generated file hashes last. A missing
+manifest leaves the view set incomplete and ineligible for routine cleanup.
+Preserve edited and unknown files as described in the [filesystem contract](filesystem.md).
+A missing view or mismatched stamp is stale and can be regenerated from the requested snapshot. Failed rendering leaves the
 committed log available for retry. A later CycloneDX exporter will use a pinned
 mapping and report omissions alongside its snapshot stamp.

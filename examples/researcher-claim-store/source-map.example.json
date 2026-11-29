@@ -1,0 +1,13 @@
+{
+  "status": "Synthetic private mapping example; real host paths stay outside the Surface store.",
+  "aliases": {
+    "config-c1": {
+      "file": "sources/config-c1.json",
+      "capture": "sha256:9e51a9aa3f61fbbd9f4fd104fea0ac75a914f212efbe1d149ba36802f873dc74"
+    },
+    "config-c2": {
+      "file": "sources/config-c2.json",
+      "capture": "sha256:fe77d4e476f7079e76e064403f360f22a7c9818e1f7b0b93396c4745a45c8c6c"
+    }
+  }
+}

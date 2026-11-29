@@ -26,7 +26,9 @@ and [review plan](researcher-architecture/review.md) track choices and acceptanc
 
 The [paper walkthrough](researcher-architecture/paper-walkthrough.md) follows one
 Codex user from private setup through inspecting evidence and choosing a diagram
-to share.
+to share. The [populated filesystem](researcher-architecture/filesystem.md) shows
+what is saved; [housekeeping](researcher-architecture/housekeeping.md) covers
+file-count, size and age warnings with user-confirmed cleanup of generated views.
 
 ## Historical starting point
 
@@ -273,7 +275,11 @@ claim. This decision applies independently of the store’s encoding.
 
 The store is also the research journal. Its entries record sourced assertions,
 questions, decisions and corrections in research order. Reading the log up to
-a particular revision gives the knowledge graph for that revision. A claim
+a particular revision gives the knowledge graph for that revision. Explicit
+discovery records group findings; replacements name the earlier and new claims
+and distinguish configuration changes from corrections. Unexamined findings
+remain visible. The [worked records](researcher-architecture/filesystem.md#discovery-and-replacement)
+define this reduction for the first slice. A claim
 about a conditional interaction carries the conditions and the supporting claim
 references. A scoped finding of absence needs evidence. An unanswered question
 can point to the missing evidence without adding a negative edge.
@@ -300,6 +306,13 @@ internal representations and indexes for traversing relationships and finding
 their evidence. Any derived index must be recoverable from the saved claims
 and pinned definitions. Saving preserves everything needed to reopen the
 investigation. Research and save operations produce no external artifacts.
+
+The skill measures managed storage on open and after saves or requested views.
+Configurable file-count, logical-byte and age thresholds trigger a cleanup offer.
+Show the exact reclaimable files and protected totals before asking for deletion
+approval. Routine cleanup can remove confirmed generated views; saved history,
+pinned definitions and evidence remain protected. Age alone never authorises
+deletion. Local warning/snooze preferences survive a fresh session.
 
 One user keeps the investigation in their private research folder. On reopen,
 show that user the current map, when they last explored it and any open questions.

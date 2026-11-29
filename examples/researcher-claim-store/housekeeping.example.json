@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "status": "Proposed workspace policy; these are warning thresholds, not automatic deletion permissions.",
+  "warnings": {
+    "files": 1000,
+    "bytes": 104857600,
+    "ageDays": 90
+  },
+  "snoozeUntil": null
+}
