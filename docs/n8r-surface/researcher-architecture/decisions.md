@@ -1,0 +1,31 @@
+# Researcher architecture decision log
+
+| Status | Decision | Reason and consequence |
+| --- | --- | --- |
+| Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires premises, revisions, conflicts and provenance that inventory consumers may omit. Historical UC01 revision 013 keeps its BOM authority. |
+| Proposed for the slice | Use JSONL transaction segments, an inline hash chain and a single local writer. | Atomic batches use one rename. A new head requires only the prior head and new entries. Branch merging and distributed storage are outside this contract. |
+| Proposed for the slice | Use Python standard library, a small closed JSON profile and locally pinned resources. | The helper can run offline; a supported host must supply Python, a trusted intake path and the filesystem primitives in the spec. Host portability needs rehearsal. |
+| Proposed for the slice | Evidence binding belongs to user intake. Separate deterministic validation from I/O-based verification. | A model cannot grant a product guide installation scope. Offline replay is reproducible even when the original source is inaccessible. |
+| Proposed for the slice | Store locators and digests by default. Release quotations only after span-specific clearance. | Verification remains possible without persisting source text. Sensitive or guessable values may require a separate redacted capture. |
+| Proposed for later implementation | Reconcile by scope and snapshot. Keep identity and standing changes as new records. | History stays reproducible. An unimplemented claim kind must produce an explicit unsupported-version/kind result. |
+
+## Existing work and mapping boundary
+
+- Nanopublications distinguish assertion, assertion provenance and publication
+  information. The claim payload, evidence inputs and helper capture metadata
+  serve analogous roles here. The local journal adds ordered state transitions
+  and revision-scoped replay. An RDF export would need an explicit mapping.
+  [Nanopublication Guidelines](https://nanopub.net/guidelines/working_draft/)
+- PROV-DM distinguishes entity, activity and agent and models derivation and
+  attribution. Source captures, resolution activities and asserters are natural
+  mapping candidates. Our scope containment and standing reducer are local
+  rules. [W3C PROV-DM Recommendation](https://www.w3.org/TR/2013/REC-prov-dm-20130430/)
+- RFC 8785 defines JCS canonicalization. This proposal requires integrity for
+  helper-emitted records and restricts keys and numbers explicitly. Logical
+  claim deduplication and general JCS interoperability would need separate tests.
+  [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)
+- If signing becomes necessary, use a snapshot digest as the subject of a
+  versioned in-toto statement and evaluate DSSE as its signed envelope. That
+  work must define signer trust and verification policy. The slice computes
+  integrity digests only. [in-toto Statement v1](https://in-toto.io/Statement/v1)
+  and [DSSE protocol](https://github.com/dsse-lf/dsse/blob/master/protocol.md).
