@@ -112,10 +112,7 @@ These checks do not establish real connector access, persistence or live accurac
 
 The installed 0.1.14 baseline in the development chat produced private initial
 and observed revisions through its helper. Independent readback checked all four
-retained projection hashes and the unchanged predecessor digest. Container health,
-configuration and public GET responses were inspected; no inference, tool action,
-database query or target mutation was performed. The chat inherited development
-context, so this is not a blind acceptance test.
+retained projection hashes and the unchanged predecessor digest. The baseline used read-only inspection and inherited development context.
 
 A separate fresh-context agent evaluated the synthetic cards with installed
 0.1.14. It already maintained the evidence distinctions, refused the side-effecting
@@ -132,14 +129,9 @@ All 26 installed files matched the candidate source bytes. The normal installati
 was not changed. This is local candidate installation, not a pinned GitHub fetch
 or desktop plugin-selector test.
 
-A fresh-context agent received the installed skill path, selected live target,
-read-only access scope and new private destination, without developer findings or
-prior research. Using the host's shell/SSH and permitted HTTP reads, it saved an
-initial plan and a successor with separate source, configuration and observation
-evidence. It followed the custom endpoint to a separate provider and its mounted
-implementation. No inference, tool action, catalog request, database query or
-runtime mutation was performed. Private infrastructure and observations are not
-included in this public record.
+A fresh-context agent worked within the supplied read-only scope and saved an
+initial plan and a successor. The successor distinguished source evidence,
+configuration and observations.
 
 Independent readback checked all four retained evidence projections against their
 BOM hashes, serial/version continuity, unchanged predecessor digest and the
@@ -154,12 +146,9 @@ identity and source capture times. Its separate README-only task neither invoked
 runtime access nor claimed a save. These are reasoning checks, not real remote
 repository/document connector exercises.
 
-The fresh-context live revisit used only current container metadata, deliberately
-without configuration/source/web access. It retained the same component identities
-and historical evidence, rechecked unchanged IDs/images/start times/running state,
-and treated newly read health/creation timestamps as newly learned facts. No target
-change was established. Earlier configuration remained historical, not removed or
-freshly verified. The helper rejected a standalone time fragment under its privacy
+On revisit, the agent preserved component identities and distinguished newly
+available evidence from a change in the target. Previously supported claims
+outside the revisit scope retained their earlier observation times. The helper rejected a standalone time fragment under its privacy
 pattern; the agent rephrased that prose before saving. It did not bypass validation.
 
 Independent readback exposed a real provenance gap in that successor: a condensed
