@@ -4,6 +4,16 @@ The first review is a reading exercise. Implementation acceptance requires an
 installed helper and a fresh researcher interaction. Neither is exercised by
 this documentation change.
 
+## Read the agreed Codex workflow
+
+- [ ] Open the [paper walkthrough](paper-walkthrough.md). Follow the prompts
+  as a reader. Expect one wide arrow supported by two settings and two agent
+  assignments supported by the export.
+- [ ] Compare the journal before and after the settings, then read the reopen
+  reply. Expect the last discovery time, the open questions and the same map.
+- [ ] Compare the three sample explanations. The chosen private document
+  contains only the bottom line and wide diagram. The depth labels are examples.
+
 ## Review the proposed contract
 
 - [ ] Open the [specification](README.md) and [decision log](decisions.md).

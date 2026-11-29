@@ -24,6 +24,10 @@ The [low-level architecture](researcher-architecture/README.md) specifies the
 proposed helper contract. Its [decision log](researcher-architecture/decisions.md)
 and [review plan](researcher-architecture/review.md) track choices and acceptance.
 
+The [paper walkthrough](researcher-architecture/paper-walkthrough.md) follows one
+Codex user from private setup through inspecting evidence and choosing a diagram
+to share.
+
 ## Historical starting point
 
 [Researcher 0.1.17 at a fixed revision](https://github.com/injectionator/n8r-surface/blob/b0f982287d1f316aa9ec13c630a6912a205624c5/plugins/n8r-surface/skills/research/SKILL.md)
