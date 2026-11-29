@@ -70,9 +70,9 @@ other claims. The field names below are proposed design terms.
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | The kind of assertion, including relationship, identity, completeness or reconciliation. |
-| `status` | Standing in the investigation: **asserted** (put forward as a finding), **premise** (assumed for the inquiry), **contested** (challenged), **superseded** (replaced by a named successor) or **retracted** (withdrawn). |
-| `level` | For claims about capability, selection or use: exists in product, configured, effective or observed. An effective-level claim can be contested. |
+| `kind` | The kind of assertion, such as a relationship or the completeness of a tool list. |
+| `status` | A sourced finding (**asserted**) or an attributed assumption (**premise**). |
+| `level` | For claims about capability, selection or use: exists in product, configured, effective or observed. |
 | `assertedBy` | Originator role (source, researcher or user) and a scoped reference identifying which one. The researcher can transcribe a source assertion or make a distinct inference from it. |
 | `evidence` | Evidence basis, source IDs and locations supporting the statement. User explanations retain their attribution. |
 | `derivedFrom` and `rule` | For every inference, references to its input claims and the rule or reasoning used. Include the applicable rule revision when versioned. A direct assertion can cite evidence without a derivation. |
@@ -85,21 +85,18 @@ revision for one agent. A second agent at that revision has a different scope.
 Saving the journal on Wednesday changes neither the applicable revision nor the
 observation time.
 
-A change of standing appends an attributed claim that references the affected
-claim and gives the reason. The current view derives standing as of its journal
-snapshot. If an input is contested or retracted, flag dependent conclusions for
-review and expose that qualification wherever the conclusion appears.
+### Updating the map after discovery
 
-### Identity, completeness and reconciliation
+Timestamp each discovery. Keep the latest finding for each node detail or
+connection examined within its scope. Preserve the earlier discovery with its
+sources so a reader can reopen the map as it was then. A node ID lets edges
+refer to the same node as the map grows.
 
-Mint opaque entity IDs independently of names, kinds and revisions. Record “HR”
-as a label on a client registration. If its configuration names a server, record
-the client-to-server connection. If the server calls an HR App, record a second
-connection. Two records that evidence identifies as the same server can acquire
-a scoped **same-as claim** citing that evidence. If a prior identity combined
-the server and the app, append a **split claim** identifying the prior ID or
-same-as claim and the distinct IDs. Cite what distinguishes them and re-evaluate
-affected edges. Earlier journal entries retain their original references.
+For example, on Monday the production LibreChat registration labelled “HR”
+points to endpoint A. On Thursday its configuration selects endpoint B. The
+current map shows B; Monday’s discovery still shows A. Thursday’s discovery
+leaves other registrations and unexamined details as last found. The discovery
+time dates the research; a product build or configuration revision is optional.
 
 A **completeness claim** states what a list enumerates, at which level, scope
 and revision, and cites the evidence for full coverage. For example, an absence
@@ -107,15 +104,6 @@ claim about tool T derived from an effective tool list references both the list
 contents and its completeness claim. A partial page or an export filtered to
 one client leaves broader absence unknown. A directly evidenced exclusion can
 be recorded at the level and scope of the rule that excludes T.
-
-A **reconciliation claim** references conflicting input claims, records who
-resolved them, the applicable precedence rule and its basis, and states the
-outcome within scope. For example, a file enabling a tool and an environment
-override disabling it can both stand as configured inputs. A researcher can
-derive an effective result by citing the rule that selects the override for
-that installation revision. If precedence or applicability is unknown, keep
-the effective answer open and record the unresolved disagreement. The inputs
-remain available even after resolution.
 
 ### Claim level and configuration resolution
 
@@ -252,11 +240,10 @@ retain the research question. An acceptable diagnostic would read:
 | Effective availability | A scoped resolved readback supports the tool and client mapping, or a derivation links the applicable inputs and resolution rule. | A raw assignment is presented as effective while an applicable override is unresolved. |
 | Absence inferred from a list | The listed contents and an evidenced completeness claim cover the same enumeration, subject, level, revision and scope as the absence conclusion. | A single page from the agent's tool list is used to assert that T is absent. |
 | Observed use | The claim references dated observation evidence for the identified occurrence and operation. | Container health is offered as evidence that a particular turn requested T. |
-| Reconciliation | The resolution identifies the conflicting claim IDs, applicable precedence rule, asserter and scoped outcome. | A winning value is asserted without linking the conflicting inputs. |
 
 On save, validate proposed assertions before exposing them as findings. Report
 the claim ID, failed rule and missing or incompatible evidence. Keep scoped
-premises, contested claims and open questions available with their standing.
+premises and open questions visible with their scope.
 On reopen, use the pinned rules to reproduce the checks. Passing means the
 record meets the declared evidence constraints. Whether a cited excerpt
 actually says what the researcher attributes to it remains an evidence-review
@@ -299,13 +286,6 @@ Each entry carries its predecessor and an inline digest. The last digest
 identifies the saved snapshot. The [persistence contract](researcher-architecture/README.md#persistence-recovery-and-projection)
 defines exact bytes, atomic batches and recovery. An external signature could
 refer to this digest in a later increment.
-
-For example, if an agent's effective tool list and its completeness claim establish absence at
-configuration revision A, and a later list includes the tool at revision B,
-append the new scoped assertion. Both findings can be true. If the researcher
-instead discovers that the first list belonged to a different agent, append a
-correction referencing the original entry by digest and explaining which
-conclusion it supersedes. The journal preserves the basis of both readings.
 
 ### Generated views
 

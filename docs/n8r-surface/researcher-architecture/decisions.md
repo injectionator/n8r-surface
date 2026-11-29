@@ -2,13 +2,13 @@
 
 | Status | Decision | Reason and consequence |
 | --- | --- | --- |
-| Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires premises, revisions, conflicts and provenance that inventory consumers may omit. Previously saved BOMs retain their original authority. |
+| Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires findings, discovery history and provenance that inventory consumers may omit. Previously saved BOMs retain their original authority. |
 | Agreed | Save the exact question and the user's decision to defer it. | A fresh session can recover both from the saved Surface. The question remains unanswered. |
 | Proposed for the slice | Use JSONL transaction segments, an inline hash chain and one winning writer per head. | Atomic batches claim the next segment with one exclusive hard link. A new head requires only the prior head and new entries. Branch merging and distributed storage are outside this contract. |
 | Agreed | Implement in TypeScript or JavaScript and ship runnable JavaScript. Zod is optional. | The skill uses the repository’s Node.js runtime and bundling workflow. Schema checks and test fixtures apply with either validator implementation. |
 | Proposed for the slice | Evidence binding belongs to user intake. Separate deterministic validation from I/O-based verification. | A model cannot grant a product guide installation scope. Offline replay is reproducible even when the original source is inaccessible. |
 | Proposed for the slice | Store locators and digests by default. Release quotations only after span-specific clearance. | Verification remains possible without persisting source text. Sensitive or guessable values may require a separate redacted capture. |
-| Proposed for later implementation | Reconcile by scope and snapshot. Keep identity and standing changes as new records. | History stays reproducible. An unimplemented claim kind must produce an explicit unsupported-version/kind result. |
+| Agreed | Update the current map from timestamped discoveries and retain each earlier discovery. | Readers can reopen prior findings. A later discovery updates the node or edge it examined within the same scope. |
 
 ## Existing work and mapping boundary
 
@@ -18,9 +18,8 @@
   and revision-scoped replay. An RDF export would need an explicit mapping.
   [Nanopublication Guidelines](https://nanopub.net/guidelines/working_draft/)
 - PROV-DM distinguishes entity, activity and agent and models derivation and
-  attribution. Source captures, resolution activities and asserters are natural
-  mapping candidates. Our scope containment and standing reducer are local
-  rules. [W3C PROV-DM Recommendation](https://www.w3.org/TR/2013/REC-prov-dm-20130430/)
+  attribution. Source captures, discovery activities and asserters are natural
+  mapping candidates. Our scope checks are local rules. [W3C PROV-DM Recommendation](https://www.w3.org/TR/2013/REC-prov-dm-20130430/)
 - RFC 8785 defines JCS canonicalization. This proposal requires integrity for
   helper-emitted records and restricts keys and numbers explicitly. Logical
   claim deduplication and general JCS interoperability would need separate tests.

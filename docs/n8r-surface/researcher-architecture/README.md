@@ -16,10 +16,9 @@ The researcher should be able to retain a premise, report the missing
 installation evidence, request a source, and revise the brief when the user
 binds appropriate configuration. The first implementation MUST support a local
 journal, ontology lookup, relationship claims, provenance/type/scope rules,
-citation verification and two generated views. The contracts for richer claim
-kinds and standing below reserve their meanings. A slice reader MUST report an
+citation verification and two generated views. A slice reader MUST report an
 unsupported kind or version before generating an incomplete authoritative view.
-CycloneDX export, reconciliation execution, signing and ontology extensions are
+CycloneDX export, signing and ontology extensions are
 later increments. Existing BOM readers and historical saves follow their own
 versioned contracts.
 
@@ -41,7 +40,7 @@ installation, source execution or network fetch is part of validation.
 | --- | --- |
 | `main.ts` | Read one UTF-8 JSON object from stdin, dispatch an operation, emit one JSON result on stdout. |
 | `ontology.ts`, `scope.ts` | Resolve pinned resources, compile type closure and compare typed scope constraints. |
-| `rules.ts`, `reduce.ts` | Validate records and compute standing, support and diagnostics without I/O. |
+| `rules.ts`, `reduce.ts` | Validate records and build the current map and compute diagnostics without I/O. |
 | `intake.ts`, `citations.ts` | Obtain user-confirmed source bindings, read allowed bytes and return citation receipts. |
 | `store.ts` | Mint identifiers, stamp captures, compare expected head, append and recover. |
 | `views.ts` | Render the brief and map from one validated snapshot. |
@@ -123,9 +122,8 @@ The body has a `type` and a `value`. A header pins Surface identity and three
 immutable definition revisions. Entity records introduce an entity ID, kind
 and safe display label. Binding records introduce a source and its authority.
 Citation records identify one span and its save-time receipt. Claim records
-use the [per-kind JSON Schema](claim.schema.json). Standing events reference
-a target digest, transition, author, reason and any successor. Historical views
-fold only through the requested head.
+use the [per-kind JSON Schema](claim.schema.json). Historical views
+use only the discoveries through the requested head.
 
 ### Saving a deferred question
 
@@ -148,20 +146,16 @@ Opening the snapshot alone preserves its head and the recorded choice.
 Mint `entity:` and `source:` followed by 32 lowercase UUIDv4 hex digits.
 A reference to a claim, binding or citation is its earlier entry digest. Check
 the target record type as well as existence. Only relationship payloads have
-graph endpoints. Evidence, split history and reconciliation inputs reference
-other records outside the topology. A revision reference has exactly
+graph endpoints. Evidence references point to records outside the topology. A revision reference has exactly
 `{kind,id,rev}`. Header pins require the matching ontology/schema/ruleset
 kinds and exact releases. A snapshot uses kind `surface` and its head digest.
 Applicability takes a product or configuration revision or explicit unknown.
 A future export must pin its export-mapping revision independently.
 
-The schema is a closed discriminated union for relationship, completeness,
-same-as, split and reconciliation. Slice one accepts entity-to-entity
-relationships only. Shared fields separate standing, level, basis (on the
-cited binding), role, scope, applicable revision and observation time.
-`derivedFrom` contains all claim inputs including payload-specific inputs.
-Derived claims require a versioned rule identifier. For reconciliation,
-`prefer` names a member of inputs and `unresolved` requires null. Helpers stamp
+The schema describes relationships and list completeness. Slice one accepts
+entity-to-entity relationships. Shared fields distinguish findings from
+premises and record level, scope, evidence and any known applicable revision.
+Derived claims cite their inputs and rule. Helpers stamp
 their own observation time in UTC on capture. An external event time has its
 own sourced attribution. A premise or historical finding with unknown
 observation time retains null. **No automatic implication between levels**:
@@ -184,8 +178,7 @@ Scope A covers B iff every pair in A appears identically in B. They overlap
 iff no shared dimension has unequal values. Their intersection is the union of
 their pairs when they overlap. Thus installation A covers A/agent H, whereas
 A/agent H and A/agent J are disjoint. A/actor P and A/agent H intersect at
-A/actor P/agent H. Slice one uses literal immutable IDs. Identity proposals
-alone cannot widen a source binding. These comparisons describe declared
+A/actor P/agent H. Slice one uses literal immutable IDs. These comparisons describe declared
 constraints; inconsistent ownership references are separately rejected.
 
 A source binding is a **user-confirmed applicability assertion** over source
@@ -209,7 +202,7 @@ A host offering only model-writable input can retain a premise and ask for
 trusted intake. Changes require a new confirmed binding. Private machine paths
 are resolved through a local source map outside the shareable journal.
 
-## Ontology and standing reducer
+## Ontology and the current map
 
 The pinned ontology has `revision`, `classes` and `predicates`. Each class
 has `id,label,definition,parents[]`. Each predicate has
@@ -220,40 +213,19 @@ case-folded substrings of IDs and labels. Return at most 50 results per query. T
 skill entry point points to `terms`; a glossary uses the same IDs. The entire
 ontology is available to code while only matching terms go to the researcher.
 
-Reduce entries in chain order. Claims start asserted or premise. A premise
-requires user attribution or a clearly attributed researcher assumption. Its
-descendants inherit the qualification. Resolving a premise requires a new
-evidenced assertion. The following standing events are the proposed contract
-for continuation beyond the slice.
+Group the findings from each discovery under its UTC research timestamp.
+Keep its saved snapshot in the journal. To build the current map, apply
+discoveries in research order. Update the node detail or edge actually
+re-examined, retaining the scope and evidence of the new finding. For example,
+when the same production HR registration selects a different endpoint, show
+the new endpoint on its configured connection. Reopening the earlier discovery
+still shows the original endpoint. A registration can expose several tools:
+adding one tool leaves the others in place unless the discovery establishes
+their removal. Findings for a different connection or identity stay separate.
 
-| From | Event and permitted issuer | Result |
-| --- | --- | --- |
-| Asserted or premise | Challenge by user or researcher, with basis | Contested; retain previous standing |
-| Contested | Resolve with evidence by original asserting party or user reviewer | Restore original standing or supersede with cited successor |
-| Asserted, premise or contested | Withdraw by original asserting party or user reviewer | Retracted |
-| Asserted, premise or contested | Replace by original asserting party or user reviewer with earlier successor digest | Superseded |
-
-The creator may report a challenge or withdrawal of their own premise. Resolution
-of a conflict MUST retain the cited evidence for its outcome. A source-attributed change requires a cited successor source or a user review
-record. The host establishes user identity through the trusted channel.
-Terminal entries remain historical. A new claim may revisit a terminal one.
-A functional predicate allows one object per subject, level, applicable
-revision and intersecting scope. Distinct objects with equal subject/predicate
-and overlap yield a conflict flag on the intersection. Unknown revision yields
-a potential conflict. Different revisions may describe a change. Fold explicit
-reconciliations after detecting candidates; apply a preference only over its
-covered intersection. Preserve the competing inputs and their original scopes.
-
-Recompute qualification along prior-digest dependencies. A contested or
-conflicting input flags dependents for review. A retracted or superseded input
-invalidates that support path. The conservative first reducer requires every
-listed input; an independently supported alternative is a separate claim.
-Suppress unqualified presentation while retaining the original standing.
-Derived flags are computed per snapshot. Same-as edges may form cycles:
-compute equivalence components using supported same-as assertions and visited
-IDs. Rebuild on split or withdrawal. A split cites the earlier identity claims
-it displaces; an unresolved alternate same-as path produces a conflict pending
-review. Never rewrite stored IDs or infer source applicability from a merge.
+Use local node IDs to attach edges. If the available evidence cannot tell which
+registration a finding describes, leave that link open. This version requires
+no identity resolution, dispute workflow or reconstruction of deployment history.
 
 ## Independent validation and span verification
 
@@ -264,7 +236,7 @@ Verification of that observation is outside the scope of this version.
 Phase one MUST be a pure function of journal prefix and exact pinned resources.
 Return diagnostics sorted by record order, rule ID and JSON pointer. Its
 interface is `check(ruleId,version,record,index,ontology) → diagnostics[]`.
-The index contains only prior records and derived scope/standing. A passing
+The index contains only prior records and their scope. A passing
 check establishes structural admissibility under the declared evidence.
 The researcher's reading of the cited span is a separate judgment.
 

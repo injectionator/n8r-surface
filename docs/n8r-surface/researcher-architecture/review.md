@@ -15,7 +15,7 @@ this documentation change.
   next two cases: configuration bound to B, then matching configuration bound
   to A. Expect different diagnoses for the first two cases and acceptance for A.
 - [ ] Follow the [claim schema](claim.schema.json). Only a relationship has
-  subject, predicate and object. A reconciliation references claim digests.
+  subject, predicate and object.
 - [ ] Remove access to the source in the reopen scenario below. Expect the same
   head and offline result, and a fresh **unverified** citation report.
 - [ ] Report Pass, Fail or Blocked with the section and the first mismatch.
@@ -41,9 +41,14 @@ Positive cases must check the resulting claim, snapshot and view stamps.
 | Torn final segment; stale view stamp | Integrity error leaves original bytes intact; stale view regenerates from the selected head. |
 | Safe synthetic credential-shaped input | Default persisted journal, views and diagnostics contain no raw span, secret or private path. Sensitive span can be omitted or replaced with an approved redacted capture. |
 
-Reserve additional fixtures for later claim kinds: overlapping functional values
-at one revision, disjoint scopes, completeness that covers only one client, a
-challenged input, terminal withdrawal, and same-as cycles reopened by a split.
+### Review a later discovery
+
+- [ ] Open “Ontology and the current map” in the specification. On Monday the
+  production HR registration selects endpoint A. On Thursday discovery finds
+  endpoint B for the same registration. Expect the current map to show B and
+  Monday’s saved map to show A, even with no known product build.
+- [ ] Leave a second registration unexamined on Thursday. Expect its last
+  finding to remain visible with its original discovery time.
 
 ## Fresh-session model behaviour
 
