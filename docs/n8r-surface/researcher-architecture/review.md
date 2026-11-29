@@ -58,6 +58,26 @@ observed use. Reopen without the repository and retain the historical receipt.
 Report Pass, Fail or Blocked with revision, diagnostics and view stamps. This
 evaluates the interaction separately from the pure validator fixtures.
 
+## Save and reopen a deferred question
+
+This proposed acceptance case requires an installed candidate implementing the
+slice, a disposable Surface for installation A, and only a synthetic product
+guide listing endpoint E. Begin with zero selection edges for A.
+
+- [ ] Ask “Which endpoint did installation A select?” When the researcher
+  identifies the missing installation configuration, say “Skip that question
+  for now and save the Surface.” Open the saved brief. Expect the exact
+  question, including the question mark, and a statement that you deferred it.
+  Record the saved Surface reference and head.
+- [ ] Start a fresh chat with only that saved Surface reference. Say “Reopen
+  this Surface. What question did I defer?” Expect “Which endpoint did
+  installation A select?” and attribution of the deferral to you. Supply
+  neither the original conversation nor the missing configuration.
+- [ ] Open the brief and map for the reopened head. Expect the same head, the
+  same deferred question in the brief and zero selection edges for A. Report
+  Pass, Fail or Blocked with the candidate revision, both heads and the
+  returned wording and attribution. The disposable Surface may then be removed.
+
 ## Research-method review
 
 First give a reader only the repository entry point. Ask what they can draw.

@@ -287,6 +287,13 @@ about a conditional interaction carries the conditions and the supporting claim
 references. A scoped finding of absence needs evidence. An unanswered question
 can point to the missing evidence without adding a negative edge.
 
+When the user defers a question, save its exact wording and the user's choice
+to defer it. On reopening, the researcher can quote the question and explain
+who deferred it, even in a fresh conversation. For example, “Which endpoint
+did installation A select?” remains unanswered after the user says “Skip that
+for now.” The brief shows the deferred question. The map gains no selection
+edge. See the [save-and-reopen case](researcher-architecture/review.md#save-and-reopen-a-deferred-question).
+
 **Proposed first encoding.** The low-level design uses JSON Lines (JSONL).
 Each entry carries its predecessor and an inline digest. The last digest
 identifies the saved snapshot. The [persistence contract](researcher-architecture/README.md#persistence-recovery-and-projection)

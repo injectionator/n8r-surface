@@ -119,6 +119,24 @@ use the [per-kind JSON Schema](claim.schema.json). Standing events reference
 a target digest, transition, author, reason and any successor. Historical views
 fold only through the requested head.
 
+### Saving a deferred question
+
+Slice one accepts two journal record types in addition to claims. A
+`question` value contains `text` (the exact question as asked, including
+punctuation) and `scope` (the typed scope defined below). A `deferral` value
+contains `question` (the earlier question record digest) and `by` with value
+`user`. The host supplies the user's choice from the interaction. The existing
+append operation can save the two in one batch using a proposal-local alias.
+Validation rejects a deferral pointing to a missing record or another record
+type. The question text follows the journal's shareability rules. If it cannot
+be saved verbatim, tell the user before saving and let them supply wording
+they can share.
+
+On replay, a deferral makes the referenced question deferred at that head.
+The brief reproduces its text and attributes deferral to the user. Both
+records describe the investigation and contribute zero topology edges.
+Opening the snapshot alone preserves its head and the recorded choice.
+
 Mint `entity:` and `source:` followed by 32 lowercase UUIDv4 hex digits.
 A reference to a claim, binding or citation is its earlier entry digest. Check
 the target record type as well as existence. Only relationship payloads have

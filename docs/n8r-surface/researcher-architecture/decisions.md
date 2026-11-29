@@ -3,6 +3,7 @@
 | Status | Decision | Reason and consequence |
 | --- | --- | --- |
 | Agreed | Append-only claim store is canonical. CycloneDX is a generated inventory and dependency export. | Reopening research requires premises, revisions, conflicts and provenance that inventory consumers may omit. Historical UC01 revision 013 keeps its BOM authority. |
+| Agreed | Save the exact question and the user's decision to defer it. | A fresh session can recover both from the saved Surface. The question remains unanswered. |
 | Proposed for the slice | Use JSONL transaction segments, an inline hash chain and a single local writer. | Atomic batches use one rename. A new head requires only the prior head and new entries. Branch merging and distributed storage are outside this contract. |
 | Proposed for the slice | Use Python standard library, a small closed JSON profile and locally pinned resources. | The helper can run offline; a supported host must supply Python, a trusted intake path and the filesystem primitives in the spec. Host portability needs rehearsal. |
 | Proposed for the slice | Evidence binding belongs to user intake. Separate deterministic validation from I/O-based verification. | A model cannot grant a product guide installation scope. Offline replay is reproducible even when the original source is inaccessible. |
