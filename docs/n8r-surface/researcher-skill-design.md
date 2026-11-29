@@ -269,15 +269,21 @@ question. These are acceptance criteria for a future validator.
 
 ## What a save preserves
 
-The proposed **canonical Surface record is an append-only claim store**. This
-store is also the research journal. Its entries record sourced assertions,
+**Agreed design decision.** The append-only claim store is the canonical Surface
+record. CycloneDX is a generated export of the inventory and dependencies at a
+specific claim-store revision. Researchers resume an investigation from the
+store so they can recover the evidence, qualifications and history behind each
+claim. This decision applies independently of the store’s encoding.
+
+The store is also the research journal. Its entries record sourced assertions,
 questions, decisions and corrections in research order. Reading the log up to
 a particular revision gives the knowledge graph for that revision. A claim
 about a conditional interaction carries the conditions and the supporting claim
 references. A scoped finding of absence needs evidence. An unanswered question
 can point to the missing evidence without adding a negative edge.
 
-Use JSON Lines (JSONL) for the first design. Each line holds one immutable
+**Proposed first encoding.** The initial candidate is JSON Lines (JSONL). Under
+this proposal, each line holds one immutable
 entry. The opening entry identifies the Surface, record format and pinned
 ontology. Hash the exact stored UTF-8 bytes of an entry, excluding its line
 terminator, to give it a content address. Keep digests and optional signatures
@@ -315,8 +321,8 @@ can follow the snapshot hash to the canonical record.
 
 The [0.1.17 Surface profile](skill-cyclonedx.md) and the UC01 investigation
 used a CycloneDX BOM as their authority. A future import of a historical BOM
-would retain its digest and provenance and document mapping losses. The JSONL
-store and exporters described here are proposed behavior.
+would retain its digest and provenance and document mapping losses. Implementing the
+claim store and export is future work.
 
 ## Three researcher passes
 
