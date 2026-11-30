@@ -14,6 +14,12 @@ remain proposed cross-increment acceptance cases. They are not one R1 gate.
 The earlier documentation rehearsal is historical evidence of fixture consistency,
 not installed-product acceptance of any increment.
 
+The [release consistency review](release-review.md) records the 30 November
+corrections. For R1, an explanation-only glossary is insufficient: exercise
+subtype-inclusive lookup, inherited membership and a predicate/domain/range query
+using actual input IDs, with mapped versus recorded versus unknown results.
+For R2, a premise-only fallback does not pass sourced-product acceptance.
+
 ## Read the agreed Codex workflow
 
 - [ ] Open the [paper walkthrough](paper-walkthrough.md). Follow the prompts

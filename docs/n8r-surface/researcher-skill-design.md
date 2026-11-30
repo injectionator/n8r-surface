@@ -37,7 +37,10 @@ first-slice boundary. R1 is read-only vocabulary introspection on supported save
 Surfaces. R2 introduces durable explainable research and usage warnings; R3 adds
 trusted installation evidence; R4 adds replacement/comparison; R5 adds bounded
 workflow interpretation; R6 adds selected exchange; R7 adds confirmed cleanup.
-The architecture and worked examples describe the destination across increments.
+The [release consistency review](researcher-architecture/release-review.md) makes
+R1's subtype and relationship queries explicit, with recorded versus read-time
+mapping provenance. Later increments own their product-evidence and definition
+adoption prerequisites. The architecture and worked examples describe the destination across increments.
 They are not prerequisites for R1. Implementation remains unstarted.
 
 ## Historical starting point

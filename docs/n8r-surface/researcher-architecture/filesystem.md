@@ -68,7 +68,9 @@ On `init`, copy exact approved resources into the new store and record their
 relative paths, typed revisions and SHA-256 byte digests in the header. Reject
 mismatching bytes on reopen. Never silently substitute newer definitions. The
 bounded store contract keeps pins fixed for the lifetime of a store; changing definitions
-requires a later, explicitly specified migration. Offline validation requires
+requires explicit successor adoption in the increment that needs the new
+resources. Keep original stores unchanged and account for mapping losses;
+a general migration facility remains deferred. Offline validation requires
 both the pinned resources and the matching helper rule implementation.
 
 ## Record bodies in the example

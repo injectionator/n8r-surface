@@ -18,6 +18,11 @@ The first release increment, R1, reads a supported saved Surface and explains
 its taxonomy and relationships using a bounded versioned vocabulary. It preserves
 input bytes and creates only requested reports. It requires no new claim journal,
 installation intake or cleanup implementation. Issue #91 owns its acceptance.
+The [R1 introspection contract](../researcher-release-plan.md#r1-introspection-contract-and-acceptance-boundary)
+requires subtype-inclusive entity queries and predicate/domain/range explanations
+against stable input IDs. Vocabulary lookup/type closure is usable without a
+store. Read-time mappings stay qualified; ontology constraints establish permitted
+edges, never new topology facts. A live Labs parity run is not an R1 gate.
 
 The contracts below span later increments: R2 adds the minimum canonical journal,
 product findings/premises, provenance/type/scope validation, pins, save/reopen,
@@ -32,7 +37,12 @@ kinds or versions before generating an incomplete authoritative view.
 The endpoint-selection transaction and populated filesystem are cross-increment
 examples, not the R1 acceptance task. The wider LibreChat journey is also a later
 experience. Existing BOM readers and historical saves keep their own contracts.
-Signing, ontology migration/extensions and general claim removal remain deferred.
+Signing, general ontology migration/extensions and claim removal remain deferred.
+Any increment needing different ontology/schema/rules pins must include bounded
+explicit successor adoption and loss accounting, keeping original stores unchanged;
+R5 needs this path when introducing workflow terms. R2 product-source registration
+is a design prerequisite, not supplied by the installation fixture or deferred to
+R3. R2 acceptance requires at least one supported sourced product finding.
 Implementation is not authorised by this documentation update.
 
 ## Components and wire interface
@@ -65,6 +75,9 @@ For the later store: `init`, `terms`, `append`, `validate`, basic `verify` and
 `render` belong to R2; `bind` and installation verification extend them in R3;
 R4 extends reduction/rendering with explicit replacements and comparison.
 `usage` belongs to R2; `cleanup-plan` and `cleanup-apply` belong to R7.
+Head-specific replay/render and manifests belong to R2, independent of R4's
+user-facing historical comparison. R7 must exercise rebuilding a deleted view
+with its exact resources and supported renderer before claiming rebuildability.
 R2 planning must define product-only source registration and citation receipts
 without installation applicability authority. The R3 `bind` example below cannot
 stand in for that contract with model-written approval; unsupported source

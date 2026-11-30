@@ -63,7 +63,10 @@ The bounded store contract selects only complete generated view directories whos
 and listed files still match. Unknown files, user edits, absent manifests and
 unresolved ownership protect the whole directory. Include a fresh manifest hash
 in the plan. Old views of historical snapshots are eligible because the retained
-journal and pins can reproduce them; warn that bookmarks to their files will
+journal, exact pins and an available supported renderer/rule implementation can
+reproduce them. Check those prerequisites before offering deletion and exercise
+regeneration of a removed view during acceptance. R2 provides head-specific
+rendering; R4 comparison UI is not required. Warn that bookmarks to their files will
 stop working until the view is requested again.
 
 Always protect committed journal segments, pinned ontology/schema/rulesets,

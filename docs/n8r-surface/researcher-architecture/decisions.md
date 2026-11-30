@@ -27,6 +27,22 @@ Trusted intake remains a gate for installation assertions and deletion, not for
 read-only vocabulary use or attributed premises. Mechanisms and defaults still
 require the relevant increment's design and acceptance.
 
+## Consistency review, 30 November 2026
+
+R1 acceptance now requires queries over the collected data: subtype-inclusive
+entity lookup, inherited kinds and predicate/domain/range inspection with qualified
+mapping provenance. Shared-core correctness and independent saved-artifact reading
+remain required; live Labs parity/adoption does not gate a Surface release.
+
+R2 must settle its product-only provenance contract and warning defaults and
+provide head-specific regeneration/manifests. R3 retains its trusted applicability
+gate. R4 adds replacements and user-facing comparison. Any increment that changes
+fixed ontology/schema/rules pins must own explicit bounded successor adoption;
+R5 cannot silently repin older investigations. R6 qualifies/omits premises and
+closes definition dependencies. R7 requires supported regeneration before deletion.
+See the [review findings and dispositions](release-review.md). No implementation
+or new host capability follows from these planning corrections.
+
 ## Existing work and mapping boundary
 
 - Nanopublications distinguish assertion, assertion provenance and publication

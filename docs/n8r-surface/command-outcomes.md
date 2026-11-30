@@ -724,6 +724,11 @@ and how these components relate, using examples from this file.” Expect vocabu
 revision, definitions, subtype/direction explanations and a distinction between
 recorded, suggested and unknown classifications. Preserve the input bytes/revision;
 write only requested reports. No journal or trusted intake is required for R1.
+Ask “Find all client registrations, including specialised kinds. Show each ID,
+direct kind, inherited kinds and how you classified it.” Expect results matching
+the supplied fixture sheet, with read-time mappings qualified. Ask which kinds a
+predicate connects and which recorded edges use it; expect direction/domain/range,
+actual edge IDs and no invented reverse edges. Definitions alone do not pass R1.
 The endpoint-selection fixture spans later increments R2–R4.
 
 From R2, given a saved private claim-store investigation, ask “Reopen this Surface.”
