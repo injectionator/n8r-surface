@@ -1,0 +1,22 @@
+{
+  "status": "Fixture navigation only; the journal determines the head.",
+  "surface": "surface:synthetic-staging",
+  "heads": {
+    "earlier": "sha256:2b760a210725594a93b53ff2dade8a3dd09d4f079bc326dadef996ad3ddd12b8",
+    "current": "sha256:36141811e15c6cd027dbb9aa657f6090ce593bdf7c7c2ee43c8e0f27faf7d94a"
+  },
+  "records": {
+    "header": "sha256:b0cb5ad6c815542aeba277c517ddfadcfabadf77dd2f012b5b25d49f71ae8f46",
+    "binding1": "sha256:a2b03a8adbd8f85739621ad62cfb72dba770a1c2764a4d2718f04df465ddca3b",
+    "citation1": "sha256:34b4b829a9e749b577e60d5cab95e5a7e1b2b3078608dd8942de002b2108462d",
+    "claim1": "sha256:21a0cb779305ca5cf0bf78c34e640c68af3dd661c762a615d11755837ec4fa93",
+    "premise": "sha256:0b357efe5d003dff4ecaa043827f6e29f5df10eddc0a1e0c1ee142856fed0af2",
+    "discovery1": "sha256:2b760a210725594a93b53ff2dade8a3dd09d4f079bc326dadef996ad3ddd12b8",
+    "binding2": "sha256:c05584dfdcc69d7d4719751005bf4cb06fcfac8efe722719955695b4737244b2",
+    "citation2": "sha256:10fc2c7353b6ef7822cb0641fc7363fc85c98f9e4a53f0f6053b020e5212b6e9",
+    "claim2": "sha256:ae75ca9633a792b5cb93e91731c2b7a938e2a558da1980ab4386c465545f50cd",
+    "discovery2": "sha256:aef1fc47272d4421cb9680771e4a2ee56fb965725e5f8ef7281a3e188c25a0f3",
+    "question": "sha256:a299741f8153b9517ac2a8bd20ccd3134b2eb9c350274524a233cce786ffddbf",
+    "deferral": "sha256:36141811e15c6cd027dbb9aa657f6090ce593bdf7c7c2ee43c8e0f27faf7d94a"
+  }
+}

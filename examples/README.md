@@ -44,3 +44,8 @@ The JSON files use [Apache-2.0](../LICENSE); this explanation uses
 The separate [Researcher acceptance cases](researcher/README.md) exercise the
 experimental 0.1 HTML/JSON/YAML contracts. They do not change the illustrative
 status or field names of these LibreChat examples.
+
+The [synthetic claim-store filesystem](researcher-claim-store/README.md) accompanies
+the proposed Researcher architecture in issue #99. It shows populated journal
+segments, pinned definitions and two requested view snapshots. It is independent
+of the existing HTML/BOM contracts and remains authored design data.

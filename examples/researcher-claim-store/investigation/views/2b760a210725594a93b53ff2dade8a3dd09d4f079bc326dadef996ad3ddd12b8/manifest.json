@@ -1,0 +1,12 @@
+{
+  "snapshot": {
+    "kind": "surface",
+    "id": "surface:synthetic-staging",
+    "rev": "sha256:2b760a210725594a93b53ff2dade8a3dd09d4f079bc326dadef996ad3ddd12b8"
+  },
+  "generatedAt": "2026-11-23T14:20:00Z",
+  "files": {
+    "brief.md": "sha256:201c15398e228b582d7b6250e69b96305f104c7e681fce368c8135debb1f8be8",
+    "map.json": "sha256:e5cc7e858229e8f87e02da597254a251a4cef2d21b434477163eafdffa72808f"
+  }
+}

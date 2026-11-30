@@ -1,0 +1,68 @@
+{
+  "revision": {
+    "kind": "ontology",
+    "id": "example-selection",
+    "rev": "1"
+  },
+  "classes": [
+    {
+      "id": "surface:component",
+      "label": "Component",
+      "definition": "An identified part of the described system.",
+      "parents": []
+    },
+    {
+      "id": "surface:installation",
+      "label": "Installation",
+      "definition": "A particular configured installation.",
+      "parents": [
+        "surface:component"
+      ]
+    },
+    {
+      "id": "surface:endpoint",
+      "label": "Endpoint",
+      "definition": "An identified connection target.",
+      "parents": [
+        "surface:component"
+      ]
+    },
+    {
+      "id": "surface:client",
+      "label": "Client registration",
+      "definition": "An installation-local client registration.",
+      "parents": [
+        "surface:component"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "surface:selectsEndpoint",
+      "label": "selects endpoint",
+      "definition": "The installation configuration selects this endpoint; functional only in this synthetic example.",
+      "domain": [
+        "surface:installation"
+      ],
+      "range": [
+        "surface:endpoint"
+      ],
+      "functional": true
+    },
+    {
+      "id": "surface:hasClient",
+      "label": "has client",
+      "definition": "The installation defines this client registration.",
+      "domain": [
+        "surface:installation"
+      ],
+      "range": [
+        "surface:client"
+      ],
+      "functional": false
+    }
+  ],
+  "scopeDimensions": {
+    "installation": "surface:installation"
+  }
+}

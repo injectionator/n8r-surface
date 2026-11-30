@@ -1,0 +1,50 @@
+{
+  "snapshot": {
+    "kind": "surface",
+    "id": "surface:synthetic-staging",
+    "rev": "sha256:2b760a210725594a93b53ff2dade8a3dd09d4f079bc326dadef996ad3ddd12b8"
+  },
+  "lastDiscoveryAt": "2026-11-23T14:10:00Z",
+  "nodes": [
+    {
+      "id": "entity:00000000000140008000000000000001",
+      "kind": "surface:installation",
+      "label": "Installation A · staging"
+    },
+    {
+      "id": "entity:00000000000240008000000000000002",
+      "kind": "surface:endpoint",
+      "label": "Endpoint E1"
+    },
+    {
+      "id": "entity:00000000000340008000000000000003",
+      "kind": "surface:endpoint",
+      "label": "Endpoint E2"
+    },
+    {
+      "id": "entity:00000000000440008000000000000004",
+      "kind": "surface:client",
+      "label": "HR registration"
+    }
+  ],
+  "edges": [
+    {
+      "kind": "relationship",
+      "subject": "entity:00000000000140008000000000000001",
+      "predicate": "surface:selectsEndpoint",
+      "object": "entity:00000000000240008000000000000002",
+      "claim": "sha256:21a0cb779305ca5cf0bf78c34e640c68af3dd661c762a615d11755837ec4fa93",
+      "status": "asserted",
+      "level": "configured"
+    },
+    {
+      "kind": "relationship",
+      "subject": "entity:00000000000140008000000000000001",
+      "predicate": "surface:hasClient",
+      "object": "entity:00000000000440008000000000000004",
+      "claim": "sha256:0b357efe5d003dff4ecaa043827f6e29f5df10eddc0a1e0c1ee142856fed0af2",
+      "status": "premise",
+      "level": "configured"
+    }
+  ]
+}
