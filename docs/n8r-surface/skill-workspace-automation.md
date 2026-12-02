@@ -12,7 +12,11 @@ and not the standalone n8r command. It requires an enabled installed Researcher
 **0.1.9**, byte-identical to source commit
 `3cb08f59a4a932121bdd1c742fbac724d12a6d74`. The default installation is the normal
 Codex plugin cache. `--installed PATH --revision FULL_COMMIT` can select another
-already-installed, byte-verified 0.1.9 candidate. The runner never installs or
+already-installed, byte-verified candidate. Supported explicit selections include
+0.1.10–0.1.17 and the unpublished 0.1.18-rc.1; the default remains 0.1.9.
+For another version, supply both its installed plugin root and its full source
+commit. An unknown version or any changed, missing or extra installed file is
+refused before inference. The runner never installs or
 replaces a plugin. See the [installation procedure](workspace-installation.md).
 
 The [documented skill input](https://developers.openai.com/codex/app-server#skills)
@@ -81,6 +85,11 @@ absence of unnecessary questions, remain **pending human review**. Each scenario
 runs its automated checks before an After hook marks it pending. Cucumber's
 passing intermediate steps are not full scenario acceptance. No pending criterion
 is counted as passed by default.
+
+An initial `inspect` may return exit 3 with `empty` or `missing` before explicit
+setup creates the workspace. That documented inspection result is accepted only
+for the selected directory; a successful create/recognize receipt is still
+required. Other helper failures remain failures.
 
 Exit codes:
 
