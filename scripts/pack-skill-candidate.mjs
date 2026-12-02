@@ -9,6 +9,7 @@ const rootNames = new Set(['plugin.json', '.codex-plugin', 'LICENSE', 'LICENSE-D
 export async function packSkillCandidate(sourceRoot, newDestination) {
   const root = await realpath(sourceRoot), source = join(root, 'plugins/n8r-surface'), destination = resolve(newDestination);
   if (destination === root || destination.startsWith(root + sep)) throw Error('Candidate destination must be outside the source checkout.');
+  if (!(await lstat(source)).isDirectory() || (await lstat(source)).isSymbolicLink()) throw Error('Unsafe plugin root.');
   const files = [];
   async function collect(directory, prefix = '') {
     for (const entry of (await readdir(directory)).sort()) {
@@ -22,6 +23,9 @@ export async function packSkillCandidate(sourceRoot, newDestination) {
     }
   }
   await collect(source);
+  const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'plugins/n8r-surface/'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).split('\0').filter(Boolean).map(path => path.slice('plugins/n8r-surface/'.length)));
+  if (files.some(file => !tracked.has(file.path))) throw Error('Untracked plugin payload.');
+  if (tracked.size !== files.length) throw Error('Tracked plugin payload missing.');
   const manifest = JSON.parse(files.find(f => f.path === 'plugin.json')?.bytes.toString());
   const researcherVersion = /^  version: "([^"]+)"$/m.exec(files.find(f => f.path === 'skills/research/SKILL.md')?.bytes.toString() ?? '')?.[1];
   if (manifest.name !== 'n8r-surface' || !researcherVersion || researcherVersion !== manifest.version) throw Error('Plugin/skill identity mismatch.');

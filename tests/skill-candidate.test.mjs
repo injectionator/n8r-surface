@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, readdir, symlink, rm } from 'node:fs/promises';
@@ -28,4 +29,21 @@ test('candidate rejects symlinked or unapproved payload files before producing a
   await rm(join(plugin, '.env'));
   await symlink('/outside/not-present', join(plugin, 'assets'));
   await assert.rejects(packSkillCandidate(checkout, join(root, 'candidate')), /Unsafe plugin payload/);
+});
+
+
+test('candidate refuses an ignored nested private draft and a symlinked plugin root', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'n8r-skill-private-')); t.after(() => rm(root, { recursive: true }));
+  const checkout = join(root, 'checkout'), plugin = join(checkout, 'plugins/n8r-surface');
+  await mkdir(join(plugin, 'assets'), { recursive: true });
+  await mkdir(join(plugin, 'skills/research'), { recursive: true });
+  await writeFile(join(plugin, 'skills/research/SKILL.md'), '  version: "0.1.18-rc.1"\n');
+  await writeFile(join(plugin, 'plugin.json'), JSON.stringify({ name: 'n8r-surface', version: '0.1.18-rc.1' }));
+  await writeFile(join(checkout, '.gitignore'), 'private-notes.md\n');
+  execFileSync('git', ['init', '-q', checkout]); execFileSync('git', ['add', '.'], { cwd: checkout });
+  execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'synthetic fixture'], { cwd: checkout });
+  await writeFile(join(plugin, 'assets/private-notes.md'), 'Synthetic private draft');
+  await assert.rejects(packSkillCandidate(checkout, join(root, 'out')), /Untracked plugin payload/);
+  await rm(plugin, { recursive: true }); await symlink(join(process.cwd(), 'plugins/n8r-surface'), plugin);
+  await assert.rejects(packSkillCandidate(checkout, join(root, 'out')), /Unsafe plugin root/);
 });
