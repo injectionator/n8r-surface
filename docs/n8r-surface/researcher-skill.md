@@ -1,5 +1,12 @@
 # n8r-surface Researcher: start an investigation
 
+**Unpublished candidate 0.1.18-rc.1:** adds an optional read-only reference-library
+workflow and a bounded anonymous release-status check. It does not change local
+saving or require an account. See the [candidate reference](../../plugins/n8r-surface/skills/research/references/labs-vault.md).
+Host loading, OAuth and live quota behavior still require integration acceptance;
+this paragraph is not a stable release or installation announcement. The scoped
+npm library has an independent version and is not being released with this work.
+
 For skill 0.1.16, see the [progressive first-use guide](first-use-access.md).
 The [0.1.14 marketplace record](marketplace-0.1.14.md) and
 [first-use overview check](first-use-overview.md) preserve earlier release evidence.
