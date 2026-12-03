@@ -46,6 +46,9 @@ and explicit gaps. Bindings are optional; larger research is not a minimum size.
 This repository maintains the model and standalone tooling. Application design
 and implementation for `n8r-labs` are maintained in its separate repository.
 
+The unpublished skill candidate includes [optional Labs library setup](docs/n8r-surface/labs-connection.md),
+with Connect/Skip, reference-read checks and troubleshooting.
+
 For the agreed professional-service direction, see the
 [AI Surface security assurance strategy](docs/n8r-surface/security-assurance-strategy.md):
 policy, controls, implementation guidance and observable assessment of static and

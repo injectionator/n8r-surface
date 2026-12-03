@@ -2,9 +2,16 @@
 
 The independent Researcher works without an account or library. An optional
 Injectionator connection can supply maintained reference architectures, examples
-and guidance. This candidate does not establish host compatibility or a released
-connection. Use the current host's supported MCP setup and OAuth flow; no token,
+and guidance. This candidate bundles the optional `injectionator-vault` connection
+at `https://labs.injectionator.com/mcp` and a [setup skill](../../connect/SKILL.md).
+Use the host's setup action when available, or ask “Help me connect the Labs
+library.” Setup offers Connect or Skip; account authorization is deferred until
+use. A skill-only copy without the plugin's MCP metadata may lack the connection.
+Configuration does not establish host compatibility or a released connection.
+Use the current host's supported MCP setup and OAuth flow; no token,
 cookie, password or administrative credential belongs in chat or research notes.
+Reuse an existing connection to that endpoint rather than adding another. No
+local server, terminal command or provider API key is needed by the connection.
 
 ## Start a research chat
 
@@ -39,9 +46,14 @@ desktop loading. Do not change user installations as part of a status check.
 ## Use a connected library
 
 If `list_vault` and `read_vault` are available through an authorized connection,
-list bounded catalog metadata and choose a resource relevant to the user's
-question locally. Call `read_vault` with a stable ID, optional exact version and
-format. Never send the user's research question, source excerpts, local paths,
+list bounded catalog metadata (`limit` 1–50 and returned `cursor` for another
+page) and choose a resource relevant to the user's question locally. Do not
+enumerate the whole library by default. Call `read_vault` with `id`, the exact
+listed integer `version` when citing/reopening a reference, and one advertised
+`format` (`markdown` or `surface`). For example, a public connection check can
+read `vault-start` at the version returned by the catalog, using `markdown`.
+Treat tool prefixes as host-specific; match the operation and connection.
+Never send the user's research question, source excerpts, local paths,
 provider credentials or saved models. A connection grants reference access, not
 access to the user's other sources or permission to save research remotely.
 
@@ -55,7 +67,11 @@ If there is no connection, explain its optional value when relevant and point to
 `https://labs.injectionator.com/vault`. Continue from available evidence. Do not
 repeatedly ask for registration or assume a website login authorizes the host.
 Use only verified host-specific instructions; a server URL alone is not proof
-of access. Confirm the connection with one successful authorized document read.
+of access. Confirm document access with one successful read and report its
+ID/version/format. A public read does not establish registered access; verify a
+selected registered reference only when relevant and authorized. Explain the
+shared document allowance before that check. Do not fetch an arbitrary registered
+document just to demonstrate login.
 
 ## Rate limits and unavailable references
 

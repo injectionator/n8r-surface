@@ -12,8 +12,10 @@ test('standalone candidate inventories plugin bytes and never overwrites an exis
   const out = join(root, 'candidate');
   const report = await packSkillCandidate(process.cwd(), out);
   assert.match(report.revision, /^[a-f0-9]{40}$/); assert.equal(typeof report.dirty, 'boolean');
-  assert.equal(report.pluginVersion, '0.1.18-rc.1'); assert.equal(report.researcherVersion, '0.1.18-rc.1');
+  assert.equal(report.pluginVersion, '0.1.18-rc.2'); assert.equal(report.researcherVersion, '0.1.18-rc.2');
   assert.ok(report.files.some(f => f.path === 'skills/research/scripts/release-status.mjs'));
+  assert.ok(report.files.some(f => f.path === 'mcp.json'));
+  assert.ok(report.files.some(f => f.path === 'skills/connect/SKILL.md'));
   for (const file of report.files) assert.equal(createHash('sha256').update(await readFile(join(out, 'plugin', file.path))).digest('hex'), file.sha256);
   assert.ok(report.files.every(f => !/\.env|node_modules|content\/|\.git\//.test(f.path)));
   const before = await readFile(join(out, 'candidate.json'));
@@ -37,8 +39,8 @@ test('candidate refuses an ignored nested private draft and a symlinked plugin r
   const checkout = join(root, 'checkout'), plugin = join(checkout, 'plugins/n8r-surface');
   await mkdir(join(plugin, 'assets'), { recursive: true });
   await mkdir(join(plugin, 'skills/research'), { recursive: true });
-  await writeFile(join(plugin, 'skills/research/SKILL.md'), '  version: "0.1.18-rc.1"\n');
-  await writeFile(join(plugin, 'plugin.json'), JSON.stringify({ name: 'n8r-surface', version: '0.1.18-rc.1' }));
+  await writeFile(join(plugin, 'skills/research/SKILL.md'), '  version: "0.1.18-rc.2"\n');
+  await writeFile(join(plugin, 'plugin.json'), JSON.stringify({ name: 'n8r-surface', version: '0.1.18-rc.2' }));
   await writeFile(join(checkout, '.gitignore'), 'private-notes.md\n');
   execFileSync('git', ['init', '-q', checkout]); execFileSync('git', ['add', '.'], { cwd: checkout });
   execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'synthetic fixture'], { cwd: checkout });

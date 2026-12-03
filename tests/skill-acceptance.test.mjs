@@ -134,7 +134,7 @@ test('session startup is owned immediately and times out before Cucumber',async 
  await assert.rejects(started,/startup closed/);assert(closed>=1);assert.equal(owned,fake);
 });
 
-for (const version of ['0.1.17', '0.1.18-rc.1']) test(`installed byte verification supports the large helper at ${version}`,async()=>{
+for (const version of ['0.1.17', '0.1.18-rc.1', '0.1.18-rc.2']) test(`installed byte verification supports the large helper at ${version}`,async()=>{
  const fs=await import('node:fs'),os=await import('node:os'),path=await import('node:path');
  const {execFileSync}=await import('node:child_process');
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'skill-installation-'));

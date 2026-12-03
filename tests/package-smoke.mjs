@@ -59,9 +59,9 @@ assert.equal(manifest.bin['n8r-surface'], './dist/cli.js');
 console.log(`Verified installed identity: ${manifest.name}@${manifest.version}`);
 const {researcherInstructions} = await import(new URL('dist/codex.js', installedRoot));
 const instructions = researcherInstructions();
-assert.equal(instructions.version, '0.1.18-rc.1');
-assert.equal(instructions.digest, 'sha256:adce71d63e2276de1c3c3478769f0a728a84cffe5333ba1ca06b6f8c5f891323');
-console.log('Installed Researcher instructions and all references match the candidate 0.1.18-rc.1 digest.');
+assert.equal(instructions.version, '0.1.18-rc.2');
+assert.equal(instructions.digest, 'sha256:7fd903009bc21e6c3da6108c96c4cf22be0c408078ef1a9f47414396134ad983');
+console.log('Installed Researcher instructions and all references match the candidate 0.1.18-rc.2 digest.');
 
 const artifactHelper = await import(new URL('plugins/n8r-surface/skills/research/scripts/artifacts.mjs', installedRoot));
 assert.equal(artifactHelper.checkBundle({research: graph('research-r1'), surface: graph('capability'), dependencies: []}).surface.kind, 'capability');
