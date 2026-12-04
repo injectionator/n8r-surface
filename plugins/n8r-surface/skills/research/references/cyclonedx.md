@@ -135,6 +135,9 @@ Record a corrected grouping only in an authorized successor with its evidence.
 
 ## Check, save, read back
 
+Read [checked revision companions](checked-revisions.md) for every new save.
+Saving and inventorying form one complete checked save with this candidate.
+
 Resolve helper paths relative to this installed skill. Show the destination and
 provide links; keep outputs outside source repositories. Parent directories must
 exist and be real directories; the numbered revision directory must be new.

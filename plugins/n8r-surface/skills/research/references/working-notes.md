@@ -1,9 +1,10 @@
 # Working research notes
 
-Use Markdown for the first portable research increment. These are readable
-working notes, not a released interchange schema or a validated experimental
-HTML/Surface artefact. Use the user's requested prose format when practical;
-retain the same evidence and limitations. Do not impose a large empty template.
+Use Markdown for requested prose notes and hypothesis reports. New saved
+Surfaces use the BOM authority and generated journal described in
+[Surface persistence](cyclonedx.md); this note guidance does not replace that
+contract. Use the user's requested prose format when practical, retain evidence
+and limitations, and avoid a large empty template.
 
 ## Where notes live
 

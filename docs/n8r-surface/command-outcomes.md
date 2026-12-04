@@ -724,3 +724,13 @@ Specified and implemented as a local SEA candidate; focused companion/archive
 checks are machine evidence. Actual no-Node desktop and human acceptance remain
 blocked pending a suitable clean environment and separately accepted release pair.
 No stable skill descriptor, released version or public download is changed.
+
+## Retrieve the shared research procedure
+
+Intent: a compatible read-only consumer retrieves the existing Researcher method
+without installing a skill. The [export candidate](research-method.md) supplies
+four bounded parts with exact source/licence inventories and a small host adapter.
+The host investigates permitted sources; the exporter performs no research.
+Checked saves use the existing provenance/revision companions. Public helper
+download is blocked; real desktop/no-Node and fresh-chat acceptance is pending.
+An inspectable candidate export is a component result, not a supported new client.
