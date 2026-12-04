@@ -8,6 +8,10 @@ development. Exact source/licence parity is machine-checked; released helper
 delivery, clean-host research/save/continuation and human acceptance remain gates.
 This candidate does not change the available stable skill or public downloads.
 
+The 0.1.18-rc.4 source candidate connects client hypothesis reports to proposed
+controls and experiment criteria; see the [workflow and limits](n8r-surface/research-method.md#client-hypothesis-workflow-candidate--4-december-2026).
+It does not implement a lab runner or certify product security.
+
 1. Develop representative cases: inference, external authentication, tools and
    downstream data, with both minimal and expanded descriptions.
 2. Settle entity identity, relationships, partial knowledge and configuration

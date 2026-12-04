@@ -18,7 +18,7 @@ test('export keeps exact shared sources, bounded parts, provenance and licence b
   assert.deepEqual(Object.keys(manifest.parts).sort(),['continuation','core','evidence','persistence']);
   assert.deepEqual(manifest.notices.map(n=>n.file).sort(),['LICENSE','LICENSE-DOCS','LICENSING.md','THIRD-PARTY-NOTICES.txt']);
   const skill='plugins/n8r-surface/skills/research/';
-  const expectedReferences={core:['first-use-access.md','first-use-overview.md','skeleton-surface.md'],evidence:['model-meanings.md','discovery-map.md','instance-first.md'],continuation:['working-notes.md','first-use-overview.md']};
+  const expectedReferences={core:['first-use-access.md','first-use-overview.md','skeleton-surface.md'],evidence:['model-meanings.md','discovery-map.md','instance-first.md','security-hypotheses.md'],continuation:['working-notes.md','first-use-overview.md']};
   for(const [part,names] of Object.entries(expectedReferences))assert.deepEqual(manifest.parts[part].sources.map(s=>s.path),[...(part==='core'?[skill+'SKILL.md']:[]),...names.map(name=>skill+'references/'+name)]);
   assert.deepEqual(manifest.parts.persistence.sources.map(s=>s.path),[
    'plugins/n8r-surface/skills/research/references/cyclonedx.md',
@@ -50,7 +50,7 @@ test('export keeps exact shared sources, bounded parts, provenance and licence b
 test('installed procedure inventory identifies every instruction reference, including companion requirements',async()=>{
  const inventory=JSON.parse(await readFile(join(root,'plugins/n8r-surface/skills/research/research-method.json'),'utf8').catch(()=>'{}'));
  assert.equal(inventory.schema,'n8r.research-instructions/1');
- assert.equal(inventory.version,'0.1.18-rc.3');
+ assert.equal(inventory.version,'0.1.18-rc.4');
  for(const path of ['SKILL.md','references/cyclonedx.md','references/checked-revisions.md','references/discovery-map.md','references/examples/surface.cdx.json'])assert.ok(Object.hasOwn(inventory.files,path),path);
  for(const [path,descriptor]of Object.entries(inventory.files)){const bytes=await readFile(join(root,'plugins/n8r-surface/skills/research',path));assert.equal(sha(bytes),descriptor.sha256);assert.equal(bytes.length,descriptor.bytes);}
 });

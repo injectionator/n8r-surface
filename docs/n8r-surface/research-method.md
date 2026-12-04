@@ -79,3 +79,18 @@ required part/source/notice expectations were also added. The follow-up reviewer
 found no remaining Important regression. Full tests pass on Node22.23.2,
 24.22.2 and26.13.0 (262 pass/two opt-in skips per runtime); Markdown lint passes.
 Native/signing opt-in skips and missing desktop/clean-host evidence remain limits.
+
+## Client hypothesis workflow candidate — 4 December 2026
+
+Skill 0.1.18-rc.4 adds the conditional
+[security hypothesis workflow](../../plugins/n8r-surface/skills/research/references/security-hypotheses.md).
+It connects the requested client report to source-backed hypotheses, proposed
+controls and falsifiable experiment plans. Existing graph, evidence, journal and
+checked-save contracts remain authoritative; the readable hypothesis report is a
+local prose companion. The evidence export part includes this exact guidance.
+A user-requested Labs check uses available catalog/read tools and retains exact
+reference provenance or an explicit access/coverage limitation. It does not add
+a Labs connection, lab provisioning, experiment execution or security certification.
+Users choose deeper boundary traces or broader evidenced integrations after the
+initial report. Local installation, fresh desktop-chat behavior and public release
+are separate evidence; source changes do not update an already-loaded skill.

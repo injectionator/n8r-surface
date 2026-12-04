@@ -1,10 +1,10 @@
 {
   "schema": "n8r.research-instructions/1",
-  "version": "0.1.18-rc.3",
+  "version": "0.1.18-rc.4",
   "files": {
     "SKILL.md": {
-      "bytes": 10926,
-      "sha256": "sha256:7151d8a896323c2af4615a4e77b9ae62d9ba89bf32d08c9c0aa4fd995923a198"
+      "bytes": 11513,
+      "sha256": "sha256:623e2aa1c4a7208247a80b11f62f520bbc80445cd39afee5db20cdd331b670bb"
     },
     "references/artifacts.md": {
       "bytes": 9525,
@@ -54,13 +54,17 @@
       "bytes": 3317,
       "sha256": "sha256:1e838fa9120612a9852fd465902cf86d705981e1b4d7f39ecd19e577ab9ef330"
     },
+    "references/security-hypotheses.md": {
+      "bytes": 6555,
+      "sha256": "sha256:0dd71659ff82993d0eb98b04293ccece54ffd3c5c82e5d05b3b342cf9ad33d47"
+    },
     "references/skeleton-surface.md": {
       "bytes": 6557,
       "sha256": "sha256:ff22ccdf5ba8d99da90c618535279f7aff953ccd3e5432ccde5fe3af0365197e"
     },
     "references/working-notes.md": {
-      "bytes": 7056,
-      "sha256": "sha256:acb6bfc012489b874c38a880bce83c6b2edf7410036c1367319a86e7efba1bf0"
+      "bytes": 7095,
+      "sha256": "sha256:f717f588d22f5d9588b65b265ca3e52a2468b58555c2cdea550bc708cb4a1f86"
     },
     "references/workspace.md": {
       "bytes": 5468,
