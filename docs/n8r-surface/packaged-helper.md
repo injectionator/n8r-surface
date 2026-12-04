@@ -110,37 +110,73 @@ final release/launch checks establish them.
 
 ## Human verification task
 
-Prerequisites: the maintainer supplies a verified, appropriately signed helper,
-a reviewed BOM, exact active provenance and a private destination. Use a clean
-Apple Silicon host with no separately installed Node/npm for no-Node acceptance.
-A PATH change on a development machine does not meet that requirement.
+The maintainer prepares one private **PR-126-tests** folder in the tester's
+Documents folder. It contains the already verified/signed `surface-helper`,
+`reviewed.cdx.json`, `provenance.json`, a checked `previous` revision, an `example`
+folder and `START-HERE.html`. Include licences/notices and put technical evidence
+under `maintainer`. These are supplied files, not filenames the tester must invent.
+Use a successor input matching the supplied predecessor; preserve earlier research.
+Keep private inputs and generated outputs out of commits and public reports.
 
-- [ ] Open the retained `brief.md`, `surface.html` and `investigation.md`. Check
-  the objective, evidence, gaps and navigation. A synthetic fixture must say so;
-  replaying earlier research must not claim a new investigation.
-- [ ] Ask the host: “Save this reviewed Surface using the packaged helper in the
-  new destination; inventory it using the supplied provenance, then open the
-  brief, map and journal.” Expect `saved-and-read-back` followed by
-  `inventoried-and-read-back`, each with exit 0. For a command rehearsal:
+Rehearse these commands in a separate maintainer directory before handoff. Leave
+the tester's `saved-surface` destination uncreated. The tester does no building,
+signing, fixture assembly or searching through repository output folders.
 
-  ```sh
-  ./surface-helper check reviewed.cdx.json
-  ./surface-helper save reviewed.cdx.json 001
-  ./surface-helper inventory 001 provenance.json
-  ./surface-helper read 001
-  open 001/brief.md 001/surface.html 001/investigation.md
-  ```
+1. Open **START-HERE.html** in the supplied folder. It links the example map,
+   brief and journal, and contains all steps and expected results.
+2. In Terminal, enter the folder once:
 
-- [ ] Independently read the generated manifest and revision inventory, compare
-  all file digests, and verify original input/predecessor bytes remain unchanged.
-  The maintainer can use the inventory API; this technical check is separate
-  from opening files in the actual client.
-- [ ] Report Pass, Fail or Blocked with the client/OS/helper identity, the observed
-  views and any broken links or incomplete files. Return private paths privately.
-  Missing companions, changed originals or false discovery claims are Fail;
-  unavailable signed helper, clean host or client is Blocked. Human acceptance
-  is separate from an agent rehearsal. Retain outputs until reviewed; removing
-  only this new test directory is optional cleanup after review.
+   ```sh
+   cd "$HOME/Documents/PR-126-tests"
+   ```
+
+3. Check the supplied input:
+
+   ```sh
+   ./surface-helper check reviewed.cdx.json
+   ```
+
+   Expect exit 0 and `status: checked`. The prepared PR-126 replay has 14
+   relationships and 49 entries.
+4. Save a fresh copy using its supplied predecessor:
+
+   ```sh
+   ./surface-helper save reviewed.cdx.json saved-surface previous
+   ```
+
+   Expect exit 0, `status: saved-and-read-back` and a new `saved-surface` folder.
+5. Add and check the revision companions:
+
+   ```sh
+   ./surface-helper inventory saved-surface provenance.json
+   ```
+
+   Expect exit 0 and `status: inventoried-and-read-back`.
+6. Read it back and open the new views:
+
+   ```sh
+   ./surface-helper read saved-surface > readback.json
+   open saved-surface/brief.md saved-surface/surface.html saved-surface/investigation.md
+   ```
+
+   Expect exit 0 and a new `readback.json` file containing the checked result;
+   the large technical output stays out of the terminal. Then open the brief, map
+   and journal. Check navigation, objective, evidence and gaps against the example.
+   This replays earlier research and does not claim new findings.
+
+Stop on an unexpected result and report the step/output; do not delete or overwrite
+files to force a pass. An occupied destination is correctly refused. The known
+`punycode` deprecation warning can accompany a successful operation.
+
+Return Pass / Fail / Blocked with your observations and client/OS identity. Missing
+files, broken navigation or changed originals are Fail; unavailable prerequisites
+are Blocked. Share paths privately. The maintainer independently checks every
+manifest/inventory digest and unchanged inputs/predecessors. Retain the test folder
+for review; cleanup is optional afterwards.
+
+This current-Mac check establishes local operation/usability. No-Node acceptance
+requires a genuinely clean Apple Silicon host with no separately installed or
+discoverable Node/npm. Hiding PATH on a development machine is insufficient.
 
 ## Evidence and remaining gates
 
