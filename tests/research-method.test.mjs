@@ -29,6 +29,7 @@ test('export keeps exact shared sources, bounded parts, provenance and licence b
   assert.equal(manifest.helpers.status,'blocked');assert.deepEqual(manifest.helpers.assets,[]);
   assert.equal(manifest.source.dirty,!!execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim());
   assert.match(await readFile(join(options.outputDirectory,'persistence.md'),'utf8'),/Every new save.*provenance\.json/s);
+  assert.match(await readFile(join(options.outputDirectory,'core.md'),'utf8'),/retrieve manifest, pin the returned release, then request core/);
   for(const [part,descriptor] of Object.entries(manifest.parts)) {
    const bytes=await readFile(join(options.outputDirectory,descriptor.file));
    assert.equal(sha(bytes),descriptor.sha256);assert.equal(bytes.length,descriptor.bytes);assert.ok(bytes.length<=128*1024);
