@@ -52,3 +52,12 @@ The researcher should be able to reopen a baseline, explain which evidence a
 configuration change affects, and preserve the original result.
 [Issue #76](https://github.com/injectionator/n8r-surface/issues/76) tracks the
 Surface continuation work.
+
+## Packaged local saving
+
+[Issue #125](https://github.com/injectionator/n8r-surface/issues/125) packages the
+existing helper for local saving without separately installed Node. The current
+candidate adds bounded archive verification and minimal revision companions;
+[build and human acceptance](n8r-surface/packaged-helper.md) remain distinct.
+Clean no-Node/client acceptance and signed/notarized immutable distribution are
+pending. This does not add a research runner or change model meanings.

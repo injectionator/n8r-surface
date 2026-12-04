@@ -709,3 +709,18 @@ Supply another source and expect progress rather than repeated intake. Saving
 requires observed helper/runtime/delivery capabilities; otherwise retain copyable
 findings and name the blocked step. No credentials in chat or target mutations.
 See [exact interactions, readback and verification status](first-use-access.md).
+
+## Packaged current-helper save
+
+Intent: save an already investigated Surface locally without a separate Node
+installation, then open its brief, map and journal. The candidate packages the
+existing skill helper; it does not invoke the product CLI or discover findings.
+`inventory DIRECTORY PROVENANCE_JSON` adds checked no-overwrite companions beside
+the original save. Failed inventory means partial completion, even when the BOM
+and generated views were saved. Existing check/read/save/reconcile meanings and
+manifest remain unchanged. See the [contract, human task and evidence limits](packaged-helper.md).
+
+Specified and implemented as a local SEA candidate; focused companion/archive
+checks are machine evidence. Actual no-Node desktop and human acceptance remain
+blocked pending a suitable clean environment and separately accepted release pair.
+No stable skill descriptor, released version or public download is changed.

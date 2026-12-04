@@ -180,6 +180,17 @@ claim the Researcher produced them. Keep expected, observed, verified and unprov
 outcomes separate. Final handoffs and PRs must include the exercised interaction,
 state changes, evidence/readback, exact revision/environment and remaining limits.
 
+Human verification must be self-contained and prepared before handoff. For local
+file/command checks, provide one clearly named PR-only folder containing the
+verified executable, exact inputs, any required predecessors/provenance, examples
+and a START-HERE guide. Complete maintainer setup yourself. Use one starting
+directory and short copyable commands; do not require the tester to locate build
+outputs, infer filenames, assemble fixtures or move among development directories.
+Keep rehearsal outputs separate and leave the tester's destination unused. Put
+expected results and failure/reporting instructions beside each step. For checks
+that cannot be packaged as files, provide an equally explicit prepared starting
+state and entry point; do not rely on implicit project knowledge.
+
 Every PR must include unambiguous human verification steps: prerequisites and
 starting directory/state, exact copy-and-paste commands or interactions, expected
 output and exit codes, state changes or readback, and cleanup where applicable.
@@ -419,3 +430,13 @@ The helpers have no product CLI or runtime package-install dependency. The
 [CycloneDX mapping](docs/n8r-surface/skill-cyclonedx.md) uses standard inventory and selected dependencies with a bounded property profile
 for evidence, possible paths and investigation state; schema validation is not consumer
 compatibility, research accuracy or runtime conformance.
+
+## Packaged helper candidate
+
+The [packaged helper guide](docs/n8r-surface/packaged-helper.md) owns exact build
+prerequisites and human checks. Ordinary tests never sign or launch an unsigned
+candidate. Native parity requires `SURFACE_HELPER_EXECUTABLE` pointing to an
+appropriately signed candidate; opt-in build/sign integration additionally uses
+`SURFACE_HELPER_BUILD_INTEGRATION=1` under specific local-signing authorization.
+No-Node desktop acceptance, Developer ID signing/notarization and publication
+remain separate from machine checks. Do not bypass OS protections.
