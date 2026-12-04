@@ -419,3 +419,13 @@ The helpers have no product CLI or runtime package-install dependency. The
 [CycloneDX mapping](docs/n8r-surface/skill-cyclonedx.md) uses standard inventory and selected dependencies with a bounded property profile
 for evidence, possible paths and investigation state; schema validation is not consumer
 compatibility, research accuracy or runtime conformance.
+
+## Packaged helper candidate
+
+The [packaged helper guide](docs/n8r-surface/packaged-helper.md) owns exact build
+prerequisites and human checks. Ordinary tests never sign or launch an unsigned
+candidate. Native parity requires `SURFACE_HELPER_EXECUTABLE` pointing to an
+appropriately signed candidate; opt-in build/sign integration additionally uses
+`SURFACE_HELPER_BUILD_INTEGRATION=1` under specific local-signing authorization.
+No-Node desktop acceptance, Developer ID signing/notarization and publication
+remain separate from machine checks. Do not bypass OS protections.

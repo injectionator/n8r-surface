@@ -1,0 +1,14 @@
+{
+  "schema": "n8r.helper-build/1",
+  "platform": "darwin-arm64",
+  "runtimeVersion": "v24.22.2",
+  "runtimeSha256": "sha256:b6fb419f0f43bb2fbca273700294dd2f3b685a64b60e8417c295f47646a70e4a",
+  "runtimeArchive": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-darwin-arm64.tar.gz",
+  "runtimeArchiveSha256": "sha256:aa9549349e47dffaa42dcf95d6e06ade8c4bdafc980979883b88767670df385a",
+  "checksumSource": "https://nodejs.org/dist/v24.22.2/SHASUMS256.txt",
+  "toolchain": {"esbuild": "0.25.12", "postject": "1.0.0-alpha.6", "typescript": "6.0.3"},
+  "observedHost": {"os": "macOS 27.2.1", "build": "26B131", "architecture": "arm64"},
+  "minimumTestedOS": null,
+  "distributionBounds": null,
+  "releaseAllowed": false
+}
