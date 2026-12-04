@@ -19,7 +19,7 @@ const adapter=`# Method delivery adapter\n\nThis is a candidate procedure export
 
 /** Export the current procedure for review. Production activation is consumer-owned. */
 export async function exportResearchMethod({sourceRoot,sourceCommit,release,helperInventory=null,outputDirectory,production=false}) {
- if(!/^[A-Za-z0-9.-]{1,64}$/.test(release??''))throw Error('Invalid release');
+ if(!/^[A-Za-z0-9.-]{1,64}$/.test(release??'')||release==='.'||release==='..')throw Error('Invalid release');
  if(production)throw Error('Production export requires the separately approved release pipeline');
  const root=resolve(sourceRoot);
  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();

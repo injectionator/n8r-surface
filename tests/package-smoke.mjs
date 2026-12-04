@@ -60,7 +60,7 @@ console.log(`Verified installed identity: ${manifest.name}@${manifest.version}`)
 const {researcherInstructions} = await import(new URL('dist/codex.js', installedRoot));
 const instructions = researcherInstructions();
 assert.equal(instructions.version, '0.1.18-rc.3');
-assert.equal(instructions.digest, 'sha256:3feda9d62d93ede6469ef1a02b883c20293efe050bc78de115f3a0ed4a4f78ad');
+assert.equal(instructions.digest, 'sha256:d8f35286c3e8c811c631196cd99ac3e61b84164532524f178fcdcdb19a19829d');
 console.log('Installed Researcher instructions and all references match the reviewed 0.1.18-rc.3 digest.');
 
 const artifactHelper = await import(new URL('plugins/n8r-surface/skills/research/scripts/artifacts.mjs', installedRoot));

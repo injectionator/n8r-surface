@@ -1,0 +1,70 @@
+{
+  "schema": "n8r.research-instructions/1",
+  "version": "0.1.18-rc.3",
+  "files": {
+    "SKILL.md": {
+      "bytes": 10926,
+      "sha256": "sha256:7151d8a896323c2af4615a4e77b9ae62d9ba89bf32d08c9c0aa4fd995923a198"
+    },
+    "references/artifacts.md": {
+      "bytes": 9525,
+      "sha256": "sha256:f7a228d1443f54e7229a28c25d7691a23a14711346eaf4d6c4d3af8c8f3ebc7c"
+    },
+    "references/checked-revisions.md": {
+      "bytes": 2785,
+      "sha256": "sha256:9a472ec5c2ff3e56e33400b5728e2248f03ce2a93a9ab6cd1e8e7d19e3c4dbf6"
+    },
+    "references/cyclonedx.md": {
+      "bytes": 12913,
+      "sha256": "sha256:b1c8c5aeb51b631c792eaaca6000e6865c5a812a3b671ca5324fbd7cbbd42943"
+    },
+    "references/discovery-map.md": {
+      "bytes": 12768,
+      "sha256": "sha256:7a5b52500fcc6210651154edb404501208f3ace08d3cd529e399d7c2e36d02ab"
+    },
+    "references/examples/bound-r1.json": {
+      "bytes": 8525,
+      "sha256": "sha256:4569e4f0e1df70c1dc488711ceeedcbd32044e38c9704c99aec0fbfabe20a53e"
+    },
+    "references/examples/capability.json": {
+      "bytes": 7948,
+      "sha256": "sha256:3d683a4fa3860510a84cd3be8e08101ced03a51ec8c0cd514d02f734e4f5b667"
+    },
+    "references/examples/research-r1.json": {
+      "bytes": 7846,
+      "sha256": "sha256:c3f13333121339f5ad366208976529f38f7e934a5a841f1a9f4074f6f3391341"
+    },
+    "references/examples/surface.cdx.json": {
+      "bytes": 7673,
+      "sha256": "sha256:5d9f3ff59e76e2a3ccf553516897089a9ab796e121b6ce590f3c7b0f64f3b7bf"
+    },
+    "references/first-use-access.md": {
+      "bytes": 6981,
+      "sha256": "sha256:0db75f58cb1b2e38f647366af21425666920f9410874ed54b43d729d7725c417"
+    },
+    "references/first-use-overview.md": {
+      "bytes": 6611,
+      "sha256": "sha256:57b7c596111feab380817bb3054a7a25efe6aaff67b6e03700043406ee8fe822"
+    },
+    "references/instance-first.md": {
+      "bytes": 8426,
+      "sha256": "sha256:5bffba6949928935c28c4e0accb302c71305a426633b95384a7ffe7b4cac9e9a"
+    },
+    "references/model-meanings.md": {
+      "bytes": 3317,
+      "sha256": "sha256:1e838fa9120612a9852fd465902cf86d705981e1b4d7f39ecd19e577ab9ef330"
+    },
+    "references/skeleton-surface.md": {
+      "bytes": 6557,
+      "sha256": "sha256:ff22ccdf5ba8d99da90c618535279f7aff953ccd3e5432ccde5fe3af0365197e"
+    },
+    "references/working-notes.md": {
+      "bytes": 7056,
+      "sha256": "sha256:acb6bfc012489b874c38a880bce83c6b2edf7410036c1367319a86e7efba1bf0"
+    },
+    "references/workspace.md": {
+      "bytes": 5468,
+      "sha256": "sha256:47e90aa4bf24986e98304d38df7ba6c2021a68a566b9a7197f30344cbe5010f1"
+    }
+  }
+}

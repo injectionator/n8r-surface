@@ -43,6 +43,10 @@ must never become production current. A dirty source is identified for review,
 not a releasable source. Hashes establish byte agreement, not research quality.
 
 The candidate skill identity is 0.1.18-rc.3. No stable release descriptor changes.
+`build:skill` also generates `research-method.json` over the installed entry and
+complete reference closure; `check:skill` refuses a stale inventory. Installed
+provenance verifies those file bytes and hashes the inventory, so a changed
+operational reference cannot share the earlier method identity.
 The installed skill and export both require the existing helper's additive
 [checked companions](../../plugins/n8r-surface/skills/research/references/checked-revisions.md).
 This does not establish a released compatibility pair or extend standalone CLI
@@ -54,7 +58,7 @@ save acceptance. Candidate-version guards follow the canonical skill identity.
 identity, selector and overwrite refusal passed offline on Node 24.22.2. The
 candidate helper is deliberately blocked, with no advertised executable asset.
 The initial full suite caught the old canonical version guard; its candidate
-integration points were updated and the rerun passed (261 pass, two opt-in cases
+integration points were updated and the rerun passed (262 pass, two opt-in cases
 skipped). These are component checks, not desktop research or human acceptance.
 
 Before release, verify exact method/helper/skill pairs, clean no-skill/no-Node
@@ -66,3 +70,13 @@ remain separate release gates. A PATH-only simulation is not a clean no-Node hos
 Unpublished progress draft: the existing research procedure can now be exported
 as inspectable, byte-checked parts with attribution. No helper download or new
 supported client is available from this candidate.
+
+
+Fresh read-only review found two material issues: the old installed-package
+instruction digest assertion and entry-only method identity. Both were reproduced
+and corrected. Installed identity now covers the entry/reference closure; the
+package check pins the independently reviewed candidate digest. Independent
+required part/source/notice expectations were also added. The follow-up reviewer
+found no remaining Important regression. Full tests pass on Node22.23.2,
+24.22.2 and26.13.0 (262 pass/two opt-in skips per runtime); Markdown lint passes.
+Native/signing opt-in skips and missing desktop/clean-host evidence remain limits.

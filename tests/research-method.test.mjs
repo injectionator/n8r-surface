@@ -15,6 +15,16 @@ test('export keeps exact shared sources, bounded parts, provenance and licence b
  try {
   const options={sourceRoot:root,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),release:'test-candidate',helperInventory:null,outputDirectory:join(directory,'method')};
   const manifest=await module.exportResearchMethod(options);
+  assert.deepEqual(Object.keys(manifest.parts).sort(),['continuation','core','evidence','persistence']);
+  assert.deepEqual(manifest.notices.map(n=>n.file).sort(),['LICENSE','LICENSE-DOCS','LICENSING.md','THIRD-PARTY-NOTICES.txt']);
+  const skill='plugins/n8r-surface/skills/research/';
+  const expectedReferences={core:['first-use-access.md','first-use-overview.md','skeleton-surface.md'],evidence:['model-meanings.md','discovery-map.md','instance-first.md'],continuation:['working-notes.md','first-use-overview.md']};
+  for(const [part,names] of Object.entries(expectedReferences))assert.deepEqual(manifest.parts[part].sources.map(s=>s.path),[...(part==='core'?[skill+'SKILL.md']:[]),...names.map(name=>skill+'references/'+name)]);
+  assert.deepEqual(manifest.parts.persistence.sources.map(s=>s.path),[
+   'plugins/n8r-surface/skills/research/references/cyclonedx.md',
+   'plugins/n8r-surface/skills/research/references/checked-revisions.md',
+   'plugins/n8r-surface/skills/research/references/examples/surface.cdx.json',
+  ]);
   assert.equal(manifest.schema,'n8r.research-export/1');
   assert.equal(manifest.helpers.status,'blocked');assert.deepEqual(manifest.helpers.assets,[]);
   assert.equal(manifest.source.dirty,!!execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim());
@@ -35,4 +45,11 @@ test('export keeps exact shared sources, bounded parts, provenance and licence b
   await assert.rejects(()=>module.exportResearchMethod({...options,release:'../escape',outputDirectory:join(directory,'escape')}),/release/i);
   await assert.rejects(()=>module.exportResearchMethod({...options,production:true,outputDirectory:join(directory,'production')}),/production/i);
  }finally{await rm(directory,{recursive:true,force:true});}
+});
+test('installed procedure inventory identifies every instruction reference, including companion requirements',async()=>{
+ const inventory=JSON.parse(await readFile(join(root,'plugins/n8r-surface/skills/research/research-method.json'),'utf8').catch(()=>'{}'));
+ assert.equal(inventory.schema,'n8r.research-instructions/1');
+ assert.equal(inventory.version,'0.1.18-rc.3');
+ for(const path of ['SKILL.md','references/cyclonedx.md','references/checked-revisions.md','references/discovery-map.md','references/examples/surface.cdx.json'])assert.ok(Object.hasOwn(inventory.files,path),path);
+ for(const [path,descriptor]of Object.entries(inventory.files)){const bytes=await readFile(join(root,'plugins/n8r-surface/skills/research',path));assert.equal(sha(bytes),descriptor.sha256);assert.equal(bytes.length,descriptor.bytes);}
 });

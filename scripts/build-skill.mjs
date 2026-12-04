@@ -1,6 +1,7 @@
 import {build} from 'esbuild';
-import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {dirname,join} from 'node:path';
+import {createHash} from 'node:crypto';
 const packages=new Set();
 for (const [source,name] of [['src/skill-artifacts-cli.ts','artifacts'],['src/skill-cyclonedx.ts','cyclonedx'],['src/skill-surface-cli.ts','surface']]) {
  const file=`plugins/n8r-surface/skills/research/scripts/${name}.mjs`;
@@ -28,3 +29,21 @@ notices=notices.trimEnd()+'\n';
 const noticeFile='plugins/n8r-surface/skills/research/scripts/THIRD-PARTY-NOTICES.txt';
 if(process.argv.includes('--check')){if(readFileSync(noticeFile,'utf8')!==notices)throw Error('Stale third-party notices');}
 else writeFileSync(noticeFile,notices);
+
+// The installed procedure is the entry plus its full reference closure, rather
+// than the entry alone. Helpers have their separate exact script/executable hash.
+const instructionRoot='plugins/n8r-surface/skills/research';
+function referencePaths(directory){
+ return readdirSync(join(instructionRoot,directory),{withFileTypes:true}).flatMap(entry=>{
+  const path=`${directory}/${entry.name}`;
+  if(entry.isDirectory())return referencePaths(path);
+  if(!entry.isFile())throw Error('Nonregular instruction source');return [path];
+ });
+}
+const instructionFiles=['SKILL.md',...referencePaths('references')].sort();
+const instructionInventory={schema:'n8r.research-instructions/1',version:JSON.parse(readFileSync('plugins/n8r-surface/plugin.json')).version,files:Object.fromEntries(instructionFiles.map(path=>{
+ const bytes=readFileSync(join(instructionRoot,path));return [path,{bytes:bytes.length,sha256:'sha256:'+createHash('sha256').update(bytes).digest('hex')}];
+}))};
+const identityFile=join(instructionRoot,'research-method.json'),identityBytes=JSON.stringify(instructionInventory,null,2)+'\n';
+if(process.argv.includes('--check')){if(!existsSync(identityFile)||readFileSync(identityFile,'utf8')!==identityBytes)throw Error('Stale instruction inventory; run npm run build:skill');}
+else writeFileSync(identityFile,identityBytes);
