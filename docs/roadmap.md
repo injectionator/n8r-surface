@@ -3,6 +3,11 @@
 The first milestone is an explainable model demonstrated on concrete questions.
 This list is a research and design sequence, not a release commitment.
 
+The [shared procedure export candidate](n8r-surface/research-method.md) is in
+development. Exact source/licence parity is machine-checked; released helper
+delivery, clean-host research/save/continuation and human acceptance remain gates.
+This candidate does not change the available stable skill or public downloads.
+
 1. Develop representative cases: inference, external authentication, tools and
    downstream data, with both minimal and expanded descriptions.
 2. Settle entity identity, relationships, partial knowledge and configuration
