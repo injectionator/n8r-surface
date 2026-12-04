@@ -71,7 +71,6 @@ Unpublished progress draft: the existing research procedure can now be exported
 as inspectable, byte-checked parts with attribution. No helper download or new
 supported client is available from this candidate.
 
-
 Fresh read-only review found two material issues: the old installed-package
 instruction digest assertion and entry-only method identity. Both were reproduced
 and corrected. Installed identity now covers the entry/reference closure; the
