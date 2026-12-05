@@ -33,6 +33,16 @@ vault research automatically. If the host supplies recognizable historical conte
 it should disclose that context; ask it to exclude it when inappropriate. This
 is not a promise that the host has no memory.
 
+## Use the optional Labs reference library
+
+The unpublished 0.1.18-rc.2 candidate bundles the Labs library connection and setup
+help. After installing that candidate, ask “Help me connect the Labs library using
+the n8r-surface connect skill.” Choose Connect or Skip; no Labs account is needed
+for independent research. See [connection, privacy and troubleshooting](labs-connection.md)
+for the user steps and the distinction between verified metadata and pending
+signed-in host acceptance. Installing only the skill folder may omit the bundled
+connection. Your existing installation does not update automatically.
+
 ## Start with an existing system
 
 If your question concerns a running composition, identify the instance and the

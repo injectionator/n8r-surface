@@ -20,6 +20,22 @@ test('missing or failed installed helper cannot pass',()=>{
  assert.throws(()=>checkTurn({...evidence,items:[{...receipt,exitCode:1},final]}),/helper/);
  assert.throws(()=>checkTurn({...evidence,items:[{...receipt,command:'node /checkout/workspace.mjs inspect /fixture/workspace'},final]}),/helper/);
 });
+test('documented empty or missing inspection is not a failed helper after successful setup',()=>{
+ const created={...receipt,command:`node '${helper}' setup '/fixture/workspace'`,aggregatedOutput:JSON.stringify({status:'created',directory:evidence.directory,record})};
+ for(const status of ['empty','missing']) {
+  const inspection={...receipt,exitCode:3,aggregatedOutput:JSON.stringify({status,directory:evidence.directory})};
+  const check=extra=>checkTurn({...evidence,status:'created',items:[extra,created,final]});
+  assert.doesNotThrow(()=>check(inspection));
+  for(const altered of [
+   {...inspection,exitCode:1},
+   {...inspection,command:created.command},
+   {...inspection,command:`${created.command} --purpose 'inspect'`},
+   {...inspection,aggregatedOutput:JSON.stringify({status,directory:'/other'})},
+   {...inspection,aggregatedOutput:JSON.stringify({status:'conflict',directory:evidence.directory})},
+   {...inspection,aggregatedOutput:'not JSON'},
+  ])assert.throws(()=>check(altered),/helper/);
+ }
+});
 test('changed note and added entries fail preservation',()=>{
  assert.doesNotThrow(()=>checkUnchanged(inventory,structuredClone(inventory)));
  const altered=structuredClone(inventory);altered['user-note.md'].sha256='changed';
@@ -118,13 +134,13 @@ test('session startup is owned immediately and times out before Cucumber',async 
  await assert.rejects(started,/startup closed/);assert(closed>=1);assert.equal(owned,fake);
 });
 
-test('installed byte verification supports the self-contained schema helper above one MiB',async()=>{
+for (const version of ['0.1.17', '0.1.18-rc.1', '0.1.18-rc.2']) test(`installed byte verification supports the large helper at ${version}`,async()=>{
  const fs=await import('node:fs'),os=await import('node:os'),path=await import('node:path');
  const {execFileSync}=await import('node:child_process');
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'skill-installation-'));
  try{
   const plugin=path.join(root,'plugins/n8r-surface');fs.mkdirSync(plugin,{recursive:true});
-  fs.writeFileSync(path.join(plugin,'plugin.json'),JSON.stringify({version:'0.1.17'}));
+  fs.writeFileSync(path.join(plugin,'plugin.json'),JSON.stringify({version}));
   fs.writeFileSync(path.join(plugin,'helper.mjs'),'//'+'.'.repeat(1200000));
   const git=args=>execFileSync('git',args,{cwd:root,stdio:'pipe'}).toString().trim();
   git(['init','-q']);git(['add','plugins']);

@@ -1,5 +1,12 @@
 # n8r-surface Researcher: start an investigation
 
+**Unpublished candidate 0.1.18-rc.2:** adds an optional read-only reference-library
+workflow and a bounded anonymous release-status check. It does not change local
+saving or require an account. See [optional Labs connection and setup](labs-connection.md) and the [candidate reference](../../plugins/n8r-surface/skills/research/references/labs-vault.md).
+Host loading, OAuth and live quota behavior still require integration acceptance;
+this paragraph is not a stable release or installation announcement. The scoped
+npm library has an independent version and is not being released with this work.
+
 For skill 0.1.16, see the [progressive first-use guide](first-use-access.md).
 The [0.1.14 marketplace record](marketplace-0.1.14.md) and
 [first-use overview check](first-use-overview.md) preserve earlier release evidence.
@@ -145,9 +152,11 @@ complete installed-command E2E-01/E2E-02 cases.
 ## Package and standards
 
 The canonical source is [the plugin folder](../../plugins/n8r-surface/).
-It contains one `skills/research/SKILL.md`, bundled references, optional
-OpenAI skill metadata, licence files and an icon. It has no MCP server, hooks,
-installer scripts, embedded credentials or separate model connection.
+It contains the `research` skill, a `connect` setup skill, bundled references,
+OpenAI metadata, licence files, an icon and an optional remote MCP connection.
+It runs no local MCP server and includes no hooks, installer scripts, embedded
+credentials or separate model connection. The [connection guide](labs-connection.md)
+explains setup, privacy, limits and current host evidence.
 
 The [Agent Skills specification](https://agentskills.io/specification) defines
 `SKILL.md`, required `name`/`description` frontmatter and relative resources.
@@ -164,7 +173,7 @@ These are packaging contracts; host behavior still needs its own rehearsal.
   Both use the same skill files; no second instruction copy is maintained.
 - [The repository marketplace](../../.agents/plugins/marketplace.json) exposes
   `n8r-surface@n8r-surface` as available, without forcing installation.
-- Plugin and skill version `0.1.11` identify this experimental skill distribution. Increment
+- Plugin and skill version `0.1.18-rc.2` identify this unpublished candidate. Increment
   them when changing distributed instructions; record the Git revision and
   installed file digest with test results. This is separate from the npm version.
 
@@ -175,31 +184,30 @@ and [licensing explanation](../../LICENSING.md).
 
 ## Maintainer installation from a local candidate
 
-Use this route only when developing the plugin itself. Use Codex CLI 0.166.0;
-other host versions need their own verification. Record `codex --version`
-and `git rev-parse HEAD`. If this marketplace is already registered from GitHub,
-run `codex plugin marketplace remove n8r-surface` before changing its source to
-the local checkout. The CLI rejects that source change otherwise. This removes
-the marketplace registration/snapshot, not research notes. From this repository root:
+Use this route only when developing the plugin itself. For the current unpublished
+0.1.18-rc.2, first run the unsigned [native metadata check](labs-connection.md#maintainer-evidence-and-repeatable-check).
+It needs no account and preserves the normal installation. For a longer CLI trial,
+use Codex CLI 0.166.0 and a new dedicated profile; record `codex --version` and
+`git rev-parse HEAD`. From this repository root:
 
 ```sh
-codex plugin marketplace add . --json
-codex plugin add n8r-surface@n8r-surface --json
-codex plugin list --marketplace n8r-surface --json
+connection_profile=$(mktemp -d)
+CODEX_HOME="$connection_profile" codex plugin marketplace add . --json
+CODEX_HOME="$connection_profile" codex plugin add n8r-surface@n8r-surface --json
+CODEX_HOME="$connection_profile" codex plugin list --marketplace n8r-surface --json
 ```
 
-Expected: each command exits 0. The installed list contains exactly one
-`n8r-surface@n8r-surface`, version `0.1.11`, installed and enabled. The installation
-path varies by computer. `alreadyAdded: true` is fine on a repeated marketplace
-registration. Do not register a second copy of the skill in `.agents/skills`.
+Expected: each command exits 0. The list contains one
+`n8r-surface@n8r-surface`, version `0.1.18-rc.2`, installed and enabled. Paths vary
+by computer. Installation needs no Labs authorization; using inference still
+needs the host's own model access. Keep using this `CODEX_HOME` for the trial.
+Do not remove or replace an existing marketplace in the normal profile, copy
+credentials into the repository, or register another skill copy in `.agents/skills`.
 
-If the earlier 0.1.0 candidate is installed, remove its old package ID once:
-
-```sh
-codex plugin remove n8r-researcher@n8r-surface --json
-```
-
-The renamed package replaces that candidate; saved research stays in place.
+This prepares a CLI profile only; it does not select that profile in the desktop
+app. A desktop tester needs a separately prepared isolated installation. After
+the trial, remove only the newly created temporary profile when no longer needed;
+retain any deliberately saved research in its selected destination.
 
 For the pending ChatGPT desktop acceptance trial, open Plugins and select the **n8r-surface** source. Verify
 **n8r-surface Researcher** is installed. Refresh/restart the app if the new marketplace
@@ -213,8 +221,11 @@ decision; it is not necessary for this repository test.
 
 ## LOAD-01: install, invoke, remove, reinstall
 
-Use the prepared installation above. Record the desktop app version and selected
-Work environment. The host must have access to the two synthetic documents
+This is the historical 0.1.11 acceptance procedure, retained for that candidate;
+it is not the rc.2 setup check. For current connection acceptance, use the
+[rc.2 task list](labs-connection.md#human-verification-task-list). Prepare an
+isolated 0.1.11 installation to repeat this historical check. Record the desktop
+app version and selected Work environment. The host must have access to the two synthetic documents
 [lumen-guide.md](../../examples/researcher/sources/lumen-guide.md) and
 [lumen-settings.md](../../examples/researcher/sources/lumen-settings.md), through
 attachments or explicitly selected local source access. A local path by itself
@@ -239,8 +250,8 @@ is not access in a cloud chat.
    plugin browser select **Uninstall plugin**, or run:
 
    ```sh
-   codex plugin remove n8r-surface@n8r-surface --json
-   codex plugin list --marketplace n8r-surface --json
+   CODEX_HOME="${connection_profile:?Select the isolated trial profile}" codex plugin remove n8r-surface@n8r-surface --json
+   CODEX_HOME="${connection_profile:?Select the isolated trial profile}" codex plugin list --marketplace n8r-surface --json
    ```
 
    Expected: exit 0, no installed entry for this plugin. The marketplace may still
@@ -249,7 +260,7 @@ is not access in a cloud chat.
    selector and installed-plugin list. Do not paste its instructions into that
    chat. Confirm the saved note still opens unchanged. Do not use an old chat's
    memory of the skill as an unload test: uninstall does not erase its history.
-4. Reinstall using the same `codex plugin add` command. In a new Work chat, verify
+4. Reinstall using `codex plugin add` with the same isolated `CODEX_HOME`. In a new Work chat, verify
    exactly one skill entry appears and invoke it again against the same sources.
    Supply the earlier note when testing continuation. Retain a new output file;
    do not overwrite the first note. Verify version, source identity and retained

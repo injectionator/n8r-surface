@@ -44,7 +44,15 @@ export function checkTurn({items, record, directory, helper, status}) {
   const receipt = receipts.find(r => r.status === status && r.directory === directory);
   assert(receipt, 'Missing successful installed helper receipt for destination/status');
   assert.deepEqual(receipt.record, record, 'Helper identity must match independent readback');
-  assert(!calls.some(i=>i.exitCode !== 0), 'Installed helper failed during this turn');
+  const inspectCommand = new RegExp(`${helper.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"]?\\s+['"]?inspect['"]?(?:\\s|$)`);
+  const expectedInspection = item => {
+    if (item.exitCode !== 3 || item.status !== 'completed' || !inspectCommand.test(item.command)) return false;
+    try {
+      const result = JSON.parse(item.aggregatedOutput.trim());
+      return ['empty', 'missing'].includes(result.status) && result.directory === directory;
+    } catch { return false; }
+  };
+  assert(!calls.some(i=>i.exitCode !== 0 && !expectedInspection(i)), 'Installed helper failed during this turn');
   const final = items.filter(i=>i.type === 'agentMessage' && i.phase === 'final_answer').map(i=>i.text).join('\n');
   assert(final.includes(record.id), 'Response identity differs from saved identity');
   assert(final.includes(record.format), 'Response must identify saved format');

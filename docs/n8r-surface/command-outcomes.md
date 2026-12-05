@@ -11,6 +11,14 @@ revised on 5 November 2026 to standalone AI integration, save/reopen/continue ve
 increment. STATUS-01/CMD-02 are retired before implementation; no status
 subcommand will be added. The existing STARTUP-01 behavior remains the CLI baseline.
 
+The unpublished skill also specifies **SKILL-CONNECT-01**: from an installed
+plugin, ask to connect the Labs reference library or run host setup. Expect a
+Connect/Skip choice; Skip ends setup without Labs authorization, research or
+local writes. Connect uses the host's supported OAuth flow and reports actual
+list/read evidence, with public and registered access distinguished. See the
+[state, interaction, human task list and evidence limits](labs-connection.md).
+This adds no product CLI command and does not change workspace setup or saving.
+
 The original command specification follows, with the planned inventory updated. The first #16
 increment implements bare startup only, using the #15 experimental artefact
 library. See [startup decisions and scope](startup.md). The setup-only increment now adds accepted local vault writes; other commands

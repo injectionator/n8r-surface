@@ -415,6 +415,13 @@ and actual registry/provenance verification distinct from local checks.
 
 ## Standalone skill artifact helper
 
+For the optional Labs connection candidate, run
+`node scripts/check-skill-connection.mjs` with Codex CLI 0.166.0. It installs
+copied portable and compatibility manifests in unsigned temporary profiles,
+checks the setup skill, library server and first-use auth policy, then removes
+those profiles. It performs no inference, login or live MCP read. See the
+[connection guide and separate human acceptance](docs/n8r-surface/labs-connection.md).
+
 Candidate skill 0.1.16 bundles a self-contained CycloneDX Surface helper and
 retains legacy Capability/Bound and exchange readers for deliberately supplied old saves.
 New Surface saves use the BOM authority with generated brief, map and journal.

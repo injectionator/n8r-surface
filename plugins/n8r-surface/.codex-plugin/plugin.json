@@ -1,6 +1,6 @@
 {
   "name": "n8r-surface",
-  "version": "0.1.17",
+  "version": "0.1.18-rc.2",
   "description": "Discover and reconcile AI-relevant components and connections using source evidence and permitted live settings. Experimental working notes; no deployment or compatibility claims.",
   "author": {
     "name": "AI Surface Model contributors",
@@ -27,5 +27,15 @@
     "defaultPrompt": "Map AI-relevant components and connections in the supplied sources, with evidence and open questions.",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
+  },
+  "mcpServers": {
+    "injectionator-vault": {
+      "url": "https://labs.injectionator.com/mcp"
+    }
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/connect/SKILL.md"
+    }
   }
 }
